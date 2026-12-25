@@ -1,0 +1,22 @@
+{
+	"id": "text_justified",
+	"axe": [ "accessus-text-justified" ],
+	"wcag": [ "1.4.8" ],
+	"en301549": [],
+	"level": "AAA",
+	"type": "needs-review",
+	"severity": 4,
+	"confidence": "definite",
+	"disabilities": [ "dyslexia", "cognitive", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Justified text",
+		"summary": {
+			"one": "%d block of text is justified.",
+			"other": "%d blocks of text are justified."
+		},
+		"why": "Justified text has uneven gaps between words. These gaps make reading harder, especially for people with dyslexia.",
+		"fix": "Align text to the left, or to the right for right-to-left languages.",
+		"fix_wordpress": "Select the block and choose Align text left in the block toolbar. If the theme justifies all text, change it in Appearance > Editor > Styles or ask the theme developer."
+	}
+}

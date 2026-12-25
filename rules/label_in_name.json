@@ -1,0 +1,22 @@
+{
+	"id": "label_in_name",
+	"axe": [ "label-content-name-mismatch" ],
+	"wcag": [ "2.5.3" ],
+	"en301549": [ "9.2.5.3" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "mobility", "blind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Hidden name doesn’t match the visible text",
+		"summary": {
+			"one": "%d control has a hidden name that doesn’t include its visible text.",
+			"other": "%d controls have hidden names that don’t include their visible text."
+		},
+		"why": "People who use voice control say the text they see, such as \"click Subscribe\". If the control’s hidden name (its aria-label) is different, the command doesn’t work.",
+		"fix": "Start the aria-label with the visible text, for example aria-label=\"Subscribe to our newsletter\" for a button that shows \"Subscribe\". Or remove the aria-label so the visible text is used.",
+		"fix_wordpress": "aria-label usually comes from the theme, a plugin or custom HTML. Edit the block’s HTML, or ask the developer."
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "color_contrast_failure",
+	"axe": [ "color-contrast" ],
+	"wcag": [ "1.4.3" ],
+	"en301549": [ "9.1.4.3" ],
+	"level": "AA",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "low-vision", "colorblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Text with low contrast",
+		"summary": {
+			"one": "%d piece of text doesn’t stand out enough from its background.",
+			"other": "%d pieces of text don’t stand out enough from their background."
+		},
+		"why": "Text needs enough contrast with its background to be read. Low contrast is hard to read for people with low vision or color blindness, and for anyone using a phone in bright light.",
+		"fix": "Make the text darker or the background lighter, or the other way round, until the contrast ratio is at least 4.5:1. Large text (24px, or 19px bold) needs 3:1. The issue details show the colors and the ratio.",
+		"fix_wordpress": "Select the block and change the text or background color under Styles > Color. If the color comes from the theme, change it in Appearance > Editor > Styles so it’s fixed everywhere."
+	}
+}

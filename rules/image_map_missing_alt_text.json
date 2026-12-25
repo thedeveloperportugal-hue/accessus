@@ -1,0 +1,22 @@
+{
+	"id": "image_map_missing_alt_text",
+	"axe": [ "area-alt" ],
+	"wcag": [ "1.1.1", "2.4.4", "4.1.2" ],
+	"en301549": [ "9.1.1.1", "9.2.4.4", "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Image map area without alternative text",
+		"summary": {
+			"one": "%d clickable area of an image map has no alternative text.",
+			"other": "%d clickable areas of image maps have no alternative text."
+		},
+		"why": "Each clickable area of an image map is a link. Without alternative text, screen readers can’t say where it goes.",
+		"fix": "Add an alt attribute to every <area> element that says where it leads.",
+		"fix_wordpress": "Image maps are added with custom HTML or a plugin. Edit the block’s HTML, or check the plugin’s settings for area labels."
+	}
+}

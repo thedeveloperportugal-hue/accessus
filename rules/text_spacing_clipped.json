@@ -1,0 +1,27 @@
+{
+	"id": "text_spacing_clipped",
+	"axe": [ "accessus-text-spacing-clipped"
+	],
+	"wcag": [ "1.4.12"
+	],
+	"en301549": [ "9.1.4.12"
+	],
+	"level": "AA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "low-vision",
+		"cognitive"
+	],
+	"copy": {
+		"status": "draft",
+		"title": "Text cut off with more spacing",
+		"summary": {
+			"one": "%d box cuts off its text with more spacing.",
+			"other": "%d boxes cut off their text with more spacing."
+		},
+		"why": "Some people with low vision or dyslexia set wider spacing between letters, words and lines. A box of a fixed size can then hide part of the text.",
+		"fix": "Let the box grow with its text: use min-height instead of height, and avoid overflow: hidden on boxes with text.",
+		"fix_wordpress": "Check blocks with a fixed height, such as cards and buttons, and the theme’s CSS for them."
+	}
+}

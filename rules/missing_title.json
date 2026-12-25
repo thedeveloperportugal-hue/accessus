@@ -1,0 +1,22 @@
+{
+	"id": "missing_title",
+	"axe": [ "document-title" ],
+	"wcag": [ "2.4.2" ],
+	"en301549": [ "9.2.4.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Page without a title",
+		"summary": {
+			"one": "%d page has no title.",
+			"other": "%d pages have no title."
+		},
+		"why": "The page title is the first thing a screen reader announces, and it names the browser tab. Without one, people can’t tell pages and tabs apart.",
+		"fix": "Add a short <title> that describes the page and is different from other pages, such as \"Contact us – Acme Bakery\".",
+		"fix_wordpress": "WordPress builds the title from the post title and the site name, if the theme supports it. Give the post a title. If the page title is still missing, ask the theme developer."
+	}
+}

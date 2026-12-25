@@ -1,0 +1,22 @@
+{
+	"id": "img_animated_gif",
+	"axe": [ "accessus-img-animated" ],
+	"wcag": [ "2.2.2" ],
+	"en301549": [ "9.2.2.2" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "cognitive", "vestibular", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Animated image",
+		"summary": {
+			"one": "%d animated image may play for more than 5 seconds.",
+			"other": "%d animated images may play for more than 5 seconds."
+		},
+		"why": "Moving images distract people with attention and reading difficulties, and can trigger migraines or seizures. Animation longer than 5 seconds needs a way to pause it.",
+		"fix": "Use a still image, keep the animation under 5 seconds, or use a video with a pause button. Never flash more than 3 times per second.",
+		"fix_wordpress": "Replace the GIF in the Image block with a still image. Or use a Video block, which has playback controls, with Autoplay turned off."
+	}
+}

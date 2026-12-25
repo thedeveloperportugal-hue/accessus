@@ -1,0 +1,22 @@
+{
+	"id": "missing_table_header",
+	"axe": [ "accessus-missing-table-header" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Table without headers",
+		"summary": {
+			"one": "%d table has no header cells.",
+			"other": "%d tables have no header cells."
+		},
+		"why": "Header cells tell screen reader users what each data cell means as they move through a table. Without them, the numbers or words have no context.",
+		"fix": "Mark the first row or column as headers, using <th> cells. Don’t use tables just for layout.",
+		"fix_wordpress": "Select the Table block, turn on Header section in the block settings, and type the headers."
+	}
+}

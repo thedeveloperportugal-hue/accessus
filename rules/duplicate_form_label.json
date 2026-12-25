@@ -1,0 +1,22 @@
+{
+	"id": "duplicate_form_label",
+	"axe": [ "form-field-multiple-labels" ],
+	"wcag": [ "1.3.1", "3.3.2" ],
+	"en301549": [ "9.1.3.1", "9.3.3.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Form field with more than one label",
+		"summary": {
+			"one": "%d form field has more than one label.",
+			"other": "%d form fields have more than one label."
+		},
+		"why": "Screen readers may read only one of the labels, or read them all together. Either way, it can be unclear what the field is for.",
+		"fix": "Give each field one <label>. Put extra help text in its own element and link it with aria-describedby.",
+		"fix_wordpress": "Form fields usually come from a form plugin. Check the field’s label settings, or ask the plugin’s developer."
+	}
+}

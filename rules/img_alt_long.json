@@ -1,0 +1,22 @@
+{
+	"id": "img_alt_long",
+	"axe": [ "accessus-img-alt-long" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 4,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Very long alternative text",
+		"summary": {
+			"one": "%d image has alternative text longer than 300 characters.",
+			"other": "%d images have alternative text longer than 300 characters."
+		},
+		"why": "Screen readers read alternative text in one go, and people can’t skip around in it. Long descriptions are tiring and hard to follow.",
+		"fix": "Keep alternative text short, ideally under 150 characters. Put longer descriptions, such as what a chart shows, in the text near the image or in a caption.",
+		"fix_wordpress": "Shorten Alternative text in the Image block settings. Move the details to the image’s caption or to a paragraph next to it."
+	}
+}

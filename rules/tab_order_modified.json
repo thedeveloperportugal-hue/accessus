@@ -1,0 +1,22 @@
+{
+	"id": "tab_order_modified",
+	"axe": [ "tabindex" ],
+	"wcag": [ "2.4.3" ],
+	"en301549": [ "9.2.4.3" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "blind", "mobility", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Changed keyboard order",
+		"summary": {
+			"one": "%d element changes the Tab key order with a positive tabindex.",
+			"other": "%d elements change the Tab key order with a positive tabindex."
+		},
+		"why": "The Tab key normally follows the reading order of the page. A positive tabindex moves an element to the front of that order, so keyboard users jump around the page.",
+		"fix": "Remove positive tabindex values. Use tabindex=\"0\" to make an element focusable in the normal order. If the order is wrong, change the order of the HTML.",
+		"fix_wordpress": "tabindex usually comes from the theme, a plugin or custom HTML. Edit the block’s HTML, or ask the developer."
+	}
+}

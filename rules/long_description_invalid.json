@@ -1,0 +1,22 @@
+{
+	"id": "long_description_invalid",
+	"axe": [ "accessus-longdesc-invalid" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Broken long description",
+		"summary": {
+			"one": "%d image has a longdesc attribute that doesn’t point to a description.",
+			"other": "%d images have longdesc attributes that don’t point to a description."
+		},
+		"why": "The longdesc attribute should link to a page that describes a complex image. If it’s empty or not a link, the description can’t be reached. Few browsers support it anyway.",
+		"fix": "Remove longdesc. Describe complex images in the text next to them, or on another page that you link to with a normal link.",
+		"fix_wordpress": "longdesc can only be added in HTML. Edit the block as HTML and remove it."
+	}
+}

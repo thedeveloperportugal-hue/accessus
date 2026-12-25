@@ -1,0 +1,22 @@
+{
+	"id": "meta_viewport",
+	"axe": [ "meta-viewport" ],
+	"wcag": [ "1.4.4" ],
+	"en301549": [ "9.1.4.4" ],
+	"level": "AA",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Zoom is blocked",
+		"summary": {
+			"one": "%d page stops people from zooming in.",
+			"other": "%d pages stop people from zooming in."
+		},
+		"why": "Many people with low vision zoom in on their phone to read. Settings like user-scalable=no or maximum-scale=1 stop them.",
+		"fix": "Remove user-scalable=no, and any maximum-scale below 2, from the viewport meta tag. A good tag is <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+		"fix_wordpress": "The viewport tag comes from the theme or a plugin. Ask the theme developer to remove the zoom limits."
+	}
+}

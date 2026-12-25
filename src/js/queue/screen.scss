@@ -1,0 +1,69 @@
+/**
+ * Accessus > Scan site (src/js/queue/screen.ts). The look is the shared
+ * one (src/js/ui/ui.scss); the sections sit side by side where there's room,
+ * and a section with a table takes the whole width.
+ */
+
+.accessus-scan {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+	gap: 20px;
+	align-items: start;
+
+	> :not(section),
+	> section:has(table),
+	> section:has(.accessus-scan-reasons) {
+		grid-column: 1 / -1;
+	}
+
+	progress {
+		margin-block: 12px;
+	}
+
+	.accessus-scan-facts {
+		margin-block: 0.5em;
+
+		li {
+			display: inline;
+
+			&:not(:last-child)::after {
+				content: " · ";
+			}
+		}
+	}
+
+	.accessus-scan-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.accessus-scan-reasons {
+		margin: 0;
+
+		> li {
+			margin-block-end: 1.5em;
+		}
+
+		h3 {
+			margin-block-end: 0.25em;
+		}
+	}
+
+	.accessus-scan-failed {
+		caption {
+			text-align: start;
+			font-weight: 600;
+			padding-block: 0.5em;
+		}
+
+		td {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	h3[tabindex="-1"]:focus {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}

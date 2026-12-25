@@ -1,0 +1,22 @@
+{
+	"id": "text_blinking_scrolling",
+	"axe": [ "accessus-blinking-scrolling" ],
+	"wcag": [ "2.2.2" ],
+	"en301549": [ "9.2.2.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "cognitive", "vestibular", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Blinking or scrolling text",
+		"summary": {
+			"one": "%d element blinks or scrolls.",
+			"other": "%d elements blink or scroll."
+		},
+		"why": "Moving text is hard to read and distracts people with attention difficulties. Some people can’t read it before it moves away.",
+		"fix": "Remove <blink>, <marquee> and blinking CSS animations. Show the text as normal, still text.",
+		"fix_wordpress": "Moving text comes from custom HTML, the theme or a plugin. Remove it from the block’s HTML, or turn the effect off in the plugin’s settings."
+	}
+}

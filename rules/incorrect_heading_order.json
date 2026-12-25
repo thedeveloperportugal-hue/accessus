@@ -1,0 +1,22 @@
+{
+	"id": "incorrect_heading_order",
+	"axe": [ "accessus-heading-order" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "low-vision", "deafblind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Skipped heading level",
+		"summary": {
+			"one": "%d heading skips a level.",
+			"other": "%d headings skip a level."
+		},
+		"why": "Headings form an outline of the page. Screen reader users use it to understand the page and jump to sections. Going from a level 2 heading straight to level 4 suggests a missing section.",
+		"fix": "Use heading levels in order: H2 for main sections, H3 inside them, and so on. Pick the level for the structure, not the size. Change the size with styles.",
+		"fix_wordpress": "Select the Heading block and change its level in the block toolbar. To change how big it looks, use Styles > Typography instead."
+	}
+}

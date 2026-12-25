@@ -1,0 +1,22 @@
+{
+	"id": "empty_link",
+	"axe": [ "accessus-empty-link" ],
+	"wcag": [ "2.4.4", "4.1.2" ],
+	"en301549": [ "9.2.4.4", "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link without a name",
+		"summary": {
+			"one": "%d link has no text.",
+			"other": "%d links have no text."
+		},
+		"why": "Screen readers announce a link by its text. A link with no text, or only an icon or an image without alternative text, gives no clue where it goes.",
+		"fix": "Add link text that says where the link goes. For an icon link, add an aria-label, such as aria-label=\"Facebook\". For an image link, give the image alternative text.",
+		"fix_wordpress": "Select the link and check its text. In a Social Icons block, open each icon and fill in its label. Empty links can be left behind after deleting text: remove them with Edit as HTML."
+	}
+}

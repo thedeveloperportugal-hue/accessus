@@ -1,0 +1,22 @@
+{
+	"id": "link_text_is_url",
+	"axe": [ "accessus-link-text-is-url" ],
+	"wcag": [ "2.4.4" ],
+	"en301549": [ "9.2.4.4" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "blind", "cognitive", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link text is a web address",
+		"summary": {
+			"one": "%d link uses a web address as its text.",
+			"other": "%d links use web addresses as their text."
+		},
+		"why": "Screen readers read web addresses letter by letter, which is slow and hard to follow. An address also doesn’t say what the page is about.",
+		"fix": "Replace the address with words that describe the page, such as \"Contact form\" instead of \"www.example.com/contact\".",
+		"fix_wordpress": "Select the link in the block and type new text. WordPress turns pasted addresses into links, so check links you paste."
+	}
+}

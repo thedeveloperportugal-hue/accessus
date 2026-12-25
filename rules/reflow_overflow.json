@@ -1,0 +1,27 @@
+{
+	"id": "reflow_overflow",
+	"axe": [ "accessus-reflow-overflow"
+	],
+	"wcag": [ "1.4.10"
+	],
+	"en301549": [ "9.1.4.10"
+	],
+	"level": "AA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "low-vision",
+		"mobility"
+	],
+	"copy": {
+		"status": "draft",
+		"title": "Content wider than a narrow screen",
+		"summary": {
+			"one": "%d element is wider than a 320 px screen.",
+			"other": "%d elements are wider than a 320 px screen."
+		},
+		"why": "People who zoom in, or use a phone, see the page at about this width. If it’s wider, they have to scroll sideways to read each line.",
+		"fix": "Let the content wrap or shrink at 320 pixels wide, with a flexible width such as max-width: 100%. Data tables, maps and diagrams may scroll inside their own box: if this is one, you can dismiss it.",
+		"fix_wordpress": "Look for a block with a fixed width, or a wide table or button row. Check the page at a narrow width in the editor’s preview."
+	}
+}

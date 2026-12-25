@@ -1,0 +1,252 @@
+// Accessus > EAA Center (src/js/eaa/screen.ts). The look is the shared
+// one (src/js/ui/ui.scss). On a wide screen the questions sit beside the
+// statement; otherwise one under the other.
+
+.accessus-eaa {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	align-items: start;
+
+	@media (min-width: 1280px) {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+
+		// The questions and the statement each sit in a div of their own.
+		> :not(div:has(> .accessus-eaa-section)) {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+.accessus-eaa-progress {
+	color: var(--ax-muted, #5c5c5c);
+	margin-bottom: 0;
+}
+
+.accessus-eaa-step fieldset {
+	border: 0;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.accessus-eaa-step legend {
+	padding: 0;
+}
+
+.accessus-eaa-question,
+.accessus-eaa-result-title {
+	font-size: 20px;
+	letter-spacing: -0.01em;
+	margin: 8px 0;
+
+	&:focus {
+		outline: 2px solid var(--ax-ink, #171717);
+		outline-offset: 2px;
+	}
+}
+
+// Each answer: a glass row, its edge lit red once chosen (the radio says it
+// too).
+.accessus-eaa-option {
+	align-items: flex-start;
+	display: flex;
+	gap: 0.75em;
+	max-inline-size: 44em;
+	margin: 8px 0;
+	padding: 12px 16px;
+	border: 1px solid var(--ax-line-strong);
+	border-radius: 14px;
+	background: var(--ax-surface-2);
+	box-shadow: var(--ax-edge);
+
+	input {
+		margin-top: 0.2em;
+	}
+
+	label {
+		flex: 1;
+		cursor: pointer;
+	}
+
+	&:hover {
+		border-color: var(--ax-control);
+	}
+
+	&:has(input:checked) {
+		border-color: var(--ax-accent);
+		background: var(--ax-accent-soft);
+		box-shadow: var(--ax-edge), 0 0 0 1px var(--ax-accent);
+	}
+}
+
+.accessus-eaa-error {
+	border-left: 4px solid var(--ax-danger, #b32d2e);
+	font-weight: 600;
+	padding-left: 0.6em;
+}
+
+.accessus-eaa-answers {
+	display: grid;
+	gap: 0.5em 1.5em;
+	grid-template-columns: minmax(10em, 1fr) 2fr;
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.accessus-eaa-disclaimer {
+	border-inline-start: 3px solid var(--ax-accent);
+	padding-inline-start: 14px;
+}
+
+// The statement editor (src/js/eaa/statement.ts).
+.accessus-eaa-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 2em;
+	justify-content: space-between;
+}
+
+.accessus-eaa-saved {
+	color: var(--ax-muted, #5c5c5c);
+	min-height: 1.5em;
+}
+
+.accessus-eaa-save-error {
+	border-left: 4px solid var(--ax-danger, #b32d2e);
+	color: var(--ax-ink, #171717);
+	font-weight: 600;
+	padding-left: 0.6em;
+}
+
+.accessus-eaa-ready {
+	margin: 16px 0;
+	padding: 16px 20px;
+	border: 1px solid var(--ax-line);
+	border-radius: 16px;
+	background: var(--ax-surface-2);
+	box-shadow: var(--ax-edge);
+
+	h3 {
+		font-size: 1.1em;
+		margin: 0.5em 0;
+	}
+}
+
+.accessus-eaa-statement-section {
+	border-top: 1px solid var(--ax-line, #eaeaea);
+	margin-top: 24px;
+	padding-top: 4px;
+
+	> h3 {
+		font-size: 17px;
+	}
+}
+
+.accessus-eaa-field {
+	border: 0;
+	margin: 0 0 1.5em;
+	min-width: 0;
+	padding: 0;
+
+	> label,
+	> legend,
+	.accessus-eaa-group-label {
+		display: block;
+		font-weight: 600;
+		margin-bottom: 0.25em;
+		padding: 0;
+	}
+
+	textarea,
+	input[type="text"],
+	input[type="url"],
+	select {
+		max-width: 100%;
+		width: 40em;
+	}
+
+	&:focus {
+		outline: 2px solid var(--ax-ink, #171717);
+		outline-offset: 2px;
+	}
+}
+
+.accessus-eaa-help,
+.accessus-eaa-suggestion {
+	margin: 0.25em 0 0.5em;
+}
+
+.accessus-eaa-source {
+	color: var(--ax-muted, #5c5c5c);
+	font-size: 0.9em;
+	margin: 0.5em 0 0;
+}
+
+.accessus-eaa-item {
+	border: 1px solid var(--ax-line, #eaeaea);
+	border-radius: var(--ax-radius, 12px);
+	// Fieldsets are as wide as their content by default (WCAG 1.4.10).
+	min-width: 0;
+	margin: 0 0 12px;
+	padding: 8px 16px 8px;
+
+	legend {
+		font-weight: 600;
+		padding: 0 0.25em;
+	}
+}
+
+.accessus-eaa-item-field {
+	margin: 0.5em 0;
+
+	label {
+		display: block;
+	}
+
+	textarea,
+	input[type="text"],
+	select {
+		max-width: 100%;
+		width: 36em;
+	}
+}
+
+.accessus-eaa-preview {
+	border: 1px solid var(--ax-line, #eaeaea);
+	border-radius: var(--ax-radius, 12px);
+	padding: 0 24px 16px;
+	overflow-wrap: anywhere;
+
+	mark {
+		background: var(--ax-mark-bg);
+		border-bottom: 2px solid var(--ax-warning);
+		color: var(--ax-ink);
+	}
+}
+
+.accessus-eaa-publish:not(:empty) {
+	margin: 16px 0;
+	padding: 16px 20px;
+	border: 1px solid var(--ax-ink, #171717);
+	border-radius: var(--ax-radius, 12px);
+
+	h3 {
+		font-size: 1.1em;
+		margin: 0.5em 0;
+	}
+
+	h4 {
+		margin: 0.75em 0 0.25em;
+	}
+}

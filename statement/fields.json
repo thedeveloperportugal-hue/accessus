@@ -1,0 +1,442 @@
+{
+	"$comment": "The accessibility statement's fields (M3-01). The publisher’s own wording, not legal advice (decided 2026-12-18). A review is optional; to record one: `node tools/check-legal.mjs --approve fields:<id> --by \"<name>\"`. See docs/dev/legal-content.md.",
+	"schema": 1,
+	"sections": [
+		{
+			"id": "introduction",
+			"label": "Introduction"
+		},
+		{
+			"id": "compliance_status",
+			"label": "Compliance status"
+		},
+		{
+			"id": "non_accessible",
+			"label": "Non-accessible content"
+		},
+		{
+			"id": "preparation",
+			"label": "Preparation of this statement"
+		},
+		{
+			"id": "feedback",
+			"label": "Feedback and contact information"
+		},
+		{
+			"id": "enforcement",
+			"label": "Enforcement procedure"
+		},
+		{
+			"id": "service",
+			"label": "Service information (EAA Annex V)"
+		},
+		{
+			"id": "optional",
+			"label": "More information"
+		}
+	],
+	"entries": [
+		{
+			"id": "organisation",
+			"section": "introduction",
+			"type": "text",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), introduction"
+			],
+			"label": "Your organisation’s name",
+			"help": "The business or organisation responsible for the website, as customers know it.",
+			"heading": "Accessibility statement",
+			"text": "{organisation} is committed to making its website accessible, in accordance with the European Accessibility Act and the national law that applies it.",
+			"notes": "The model statement is for public sector bodies (Directive (EU) 2016/2102); the EAA sets no model. Check the wording suits an economic operator, and which national law to name (OQ-L1).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "scope",
+			"section": "introduction",
+			"type": "textarea",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), introduction"
+			],
+			"label": "What this statement covers",
+			"help": "The website’s address, and any apps or other services it covers.",
+			"heading": "",
+			"text": "This accessibility statement applies to {scope}.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "compliance_status",
+			"section": "compliance_status",
+			"type": "choice",
+			"required": true,
+			"options": [
+				{
+					"id": "full",
+					"label": "Fully compliant",
+					"text": "This website is fully compliant with {standard}."
+				},
+				{
+					"id": "partial",
+					"label": "Partially compliant",
+					"text": "This website is partially compliant with {standard}, due to the non-compliances listed below."
+				},
+				{
+					"id": "none",
+					"label": "Not compliant",
+					"text": "This website is not compliant with {standard}. The non-compliances are listed below."
+				}
+			],
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), compliance status"
+			],
+			"label": "Compliance status",
+			"help": "Suggested from the scan results. Automated checks can’t show full compliance: choose “Fully compliant” only after a full manual check.",
+			"heading": "Compliance status",
+			"text": "{compliance_status}",
+			"notes": "The suggestion rules are in M3-04; “Fully compliant” is never suggested.",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "standard",
+			"section": "compliance_status",
+			"type": "choice",
+			"required": true,
+			"options": [
+				{
+					"id": "en301549",
+					"label": "EN 301 549 V3.2.1",
+					"text": "the harmonised standard EN 301 549 V3.2.1"
+				},
+				{
+					"id": "wcag21aa",
+					"label": "WCAG 2.1 level AA",
+					"text": "the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA"
+				},
+				{
+					"id": "wcag22aa",
+					"label": "WCAG 2.2 level AA",
+					"text": "the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 15 (presumption of conformity with harmonised standards)",
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), compliance status"
+			],
+			"label": "Standard checked against",
+			"help": "EN 301 549 is the European standard; its web requirements are WCAG 2.1 level AA.",
+			"heading": "",
+			"text": "{standard}",
+			"notes": "Confirm which version of EN 301 549 is harmonised under the EAA at release, and whether WCAG 2.2 may be named (OQ-L1). Shown only inside the compliance status sentence (inline).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null,
+			"inline": true
+		},
+		{
+			"id": "non_accessible",
+			"section": "non_accessible",
+			"type": "items",
+			"required": false,
+			"item_fields": [
+				{
+					"id": "description",
+					"type": "textarea",
+					"required": true,
+					"label": "What isn’t accessible"
+				},
+				{
+					"id": "criteria",
+					"type": "text",
+					"required": false,
+					"label": "WCAG and EN 301 549 criteria"
+				},
+				{
+					"id": "reason",
+					"type": "choice",
+					"required": true,
+					"label": "Why",
+					"options": [
+						{
+							"id": "non_compliance",
+							"label": "Not compliant with the standard",
+							"text": "Non-compliance with the accessibility requirements"
+						},
+						{
+							"id": "disproportionate_burden",
+							"label": "A disproportionate burden",
+							"text": "Disproportionate burden"
+						},
+						{
+							"id": "out_of_scope",
+							"label": "Not covered by the law",
+							"text": "The content is not within the scope of the applicable legislation"
+						}
+					]
+				},
+				{
+					"id": "fix_by",
+					"type": "date",
+					"required": false,
+					"label": "Planned fix date"
+				},
+				{
+					"id": "alternative",
+					"type": "textarea",
+					"required": false,
+					"label": "Accessible alternative"
+				}
+			],
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), non-accessible content (a) to (c)",
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 14 and Annex VI (disproportionate burden)",
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 4(5) and (6) (fundamental alteration)"
+			],
+			"label": "Non-accessible content",
+			"help": "Filled in from the open issues the scans confirmed, one item per kind of problem, with the criteria it fails. Edit the wording so a customer understands it, and give each a reason.",
+			"heading": "Non-accessible content",
+			"text": "The content listed below is not accessible for the following reasons.",
+			"notes": "Under the EAA, claiming a disproportionate burden needs a documented assessment (Annex VI) and, for services, informing the market surveillance authority. Check what the statement must say about it (OQ-L1). Optional: a site with no open issues lists none; the published statement then says none are known (M3-06).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null,
+			"empty_text": "We are not aware of content on this website that is not accessible. Automated checks find only some accessibility problems, so please tell us if you find one."
+		},
+		{
+			"id": "prepared_on",
+			"section": "preparation",
+			"type": "date",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), preparation of this accessibility statement"
+			],
+			"label": "Date this statement was prepared",
+			"help": "",
+			"heading": "Preparation of this accessibility statement",
+			"text": "This statement was prepared on {prepared_on}.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "method",
+			"section": "preparation",
+			"type": "choice",
+			"required": true,
+			"options": [
+				{
+					"id": "self_assessment",
+					"label": "Our own assessment",
+					"text": "a self-assessment"
+				},
+				{
+					"id": "tool_assisted",
+					"label": "Our own assessment with automated tools",
+					"text": "a self-assessment, supported by automated testing tools"
+				},
+				{
+					"id": "third_party",
+					"label": "An assessment by someone else",
+					"text": "an assessment by a third party"
+				}
+			],
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), preparation of this accessibility statement"
+			],
+			"label": "How the site was assessed",
+			"help": "",
+			"heading": "",
+			"text": "The method used to prepare it was {method}.",
+			"notes": "The model lists self-assessment and third-party assessment; “supported by automated tools” is our addition (product spec R10).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reviewed_on",
+			"section": "preparation",
+			"type": "date",
+			"required": false,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), preparation of this accessibility statement"
+			],
+			"label": "Date this statement was last reviewed",
+			"help": "Review it at least once a year, and when the site changes a lot.",
+			"heading": "",
+			"text": "It was last reviewed on {reviewed_on}.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "feedback",
+			"section": "feedback",
+			"type": "url",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), feedback and contact information",
+				"Directive (EU) 2019/882 (European Accessibility Act), Annex V"
+			],
+			"label": "Where to send feedback",
+			"help": "The page with the accessibility feedback form, or another way to report problems and ask for content in another format.",
+			"heading": "Feedback and contact information",
+			"text": "If you find a problem with the accessibility of this website, or need content in another format, please tell us using {feedback}.",
+			"notes": "Links to the R11 feedback form page by default. The link reads link_text, not the address, so the statement passes its own scan (M3-05).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null,
+			"link_text": "our accessibility feedback form"
+		},
+		{
+			"id": "contact",
+			"section": "feedback",
+			"type": "textarea",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), feedback and contact information"
+			],
+			"label": "Contact details",
+			"help": "Who is responsible for accessibility, and how to reach them: an email address, phone number or postal address.",
+			"heading": "",
+			"text": "You can also contact us: {contact}.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "authority",
+			"section": "enforcement",
+			"type": "authority",
+			"required": true,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), enforcement procedure",
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 19 to 23 (market surveillance of services) and Article 29 (enforcement)"
+			],
+			"label": "Your country",
+			"help": "Where your business is established. The statement names the authority that enforces the European Accessibility Act there, so customers know where to complain if they aren’t satisfied with your answer.",
+			"heading": "Enforcement procedure",
+			"text": "If you are not satisfied with our response, you can contact {authority}.",
+			"notes": "The member state, from authorities.json. With authority_name filled in, the statement names that authority instead (decided 2026-12-18: the site owner names it, as other plugins do).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "authority_name",
+			"section": "enforcement",
+			"type": "text",
+			"required": false,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), enforcement procedure",
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 19 to 23 (market surveillance of services) and Article 29 (enforcement)"
+			],
+			"label": "The authority’s name",
+			"help": "The authority your country named to enforce the European Accessibility Act, as your government’s website names it. Leave it empty to write “the authority that enforces the European Accessibility Act in” your country.",
+			"heading": "",
+			"text": "{authority_name}",
+			"notes": "Shown inside the authority sentence, in place of the generic wording (inline).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null,
+			"inline": true
+		},
+		{
+			"id": "authority_url",
+			"section": "enforcement",
+			"type": "url",
+			"required": false,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), enforcement procedure",
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 19 to 23 (market surveillance of services) and Article 29 (enforcement)"
+			],
+			"label": "The authority’s web address",
+			"help": "Its page about the European Accessibility Act or about complaints. The authority’s name becomes a link to it.",
+			"heading": "",
+			"text": "{authority_url}",
+			"notes": "Makes authority_name a link; ignored without it (inline).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null,
+			"link_text": "the authority’s website",
+			"inline": true
+		},
+		{
+			"id": "service_description",
+			"section": "service",
+			"type": "textarea",
+			"required": true,
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 13(2) and Annex V, point (a)"
+			],
+			"label": "Your service, in general",
+			"help": "What customers can do on the site, in plain words.",
+			"heading": "About our service",
+			"text": "{service_description}",
+			"notes": "Annex V asks for this in the general terms and conditions or an equivalent document; check that the statement page counts as one (OQ-L1).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "service_operation",
+			"section": "service",
+			"type": "textarea",
+			"required": true,
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Annex V, point (b)"
+			],
+			"label": "How the service works",
+			"help": "What a customer needs to know to use it: for example, how to order, pay and get help.",
+			"heading": "",
+			"text": "{service_operation}",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "service_requirements",
+			"section": "service",
+			"type": "textarea",
+			"required": true,
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Annex V, point (c), and Annex I"
+			],
+			"label": "How it meets the accessibility requirements",
+			"help": "Prefilled from what the plugin checks and the fixes you turned on. Add what you’ve done yourself.",
+			"heading": "How our service meets the accessibility requirements",
+			"text": "{service_requirements}",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "compatibility",
+			"section": "optional",
+			"type": "textarea",
+			"required": false,
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), optional content"
+			],
+			"label": "Browsers and assistive technology tested",
+			"help": "For example: “Tested with Firefox and NVDA, and Safari and VoiceOver.”",
+			"heading": "Compatibility",
+			"text": "{compatibility}",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"id": "missing_lang_attr",
+	"axe": [ "html-has-lang", "html-lang-valid" ],
+	"wcag": [ "3.1.1" ],
+	"en301549": [ "9.3.1.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Page language not set",
+		"summary": {
+			"one": "%d page doesn’t say which language it’s written in.",
+			"other": "%d pages don’t say which language they’re written in."
+		},
+		"why": "Screen readers use the page language to choose the right voice and pronunciation. Without it, text may be read with the wrong accent and be hard to understand.",
+		"fix": "Set the lang attribute on the <html> element, such as <html lang=\"de\">.",
+		"fix_wordpress": "WordPress sets the language from Settings > General > Site Language, if the theme supports it. If it’s still missing, ask the theme developer."
+	}
+}

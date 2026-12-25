@@ -1,0 +1,22 @@
+{
+	"id": "link_improper",
+	"axe": [ "accessus-link-improper" ],
+	"wcag": [ "4.1.2" ],
+	"en301549": [ "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "blind", "mobility", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link that doesn’t go anywhere",
+		"summary": {
+			"one": "%d link has no real destination.",
+			"other": "%d links have no real destination."
+		},
+		"why": "Links are for going somewhere. A link with href=\"#\", a script or no address usually acts as a button. Keyboard and screen reader users expect a link to open a page, and some of these can’t be reached with the keyboard.",
+		"fix": "If it goes somewhere, give it a real address. If it does something on the page, such as opening a menu, use a <button> instead.",
+		"fix_wordpress": "Edit the link in the block and add a real address, or remove the link. Fake links in menus and sliders usually come from the theme or a plugin. Ask the developer."
+	}
+}

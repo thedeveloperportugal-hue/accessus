@@ -1,0 +1,22 @@
+{
+	"id": "empty_paragraph_tag",
+	"axe": [ "accessus-empty-paragraph" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 4,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Empty paragraph",
+		"summary": {
+			"one": "%d paragraph is empty.",
+			"other": "%d paragraphs are empty."
+		},
+		"why": "Empty paragraphs are often used to add space. Some screen readers announce them as \"blank\", which interrupts reading.",
+		"fix": "Remove empty paragraphs. Add space with margins or padding instead.",
+		"fix_wordpress": "Delete empty Paragraph blocks; the List View helps you find them. Use a Spacer block or the block’s Dimensions settings for space."
+	}
+}

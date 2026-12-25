@@ -1,0 +1,22 @@
+{
+	"id": "img_alt_invalid",
+	"axe": [ "accessus-img-alt-invalid" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Alternative text that doesn’t describe the image",
+		"summary": {
+			"one": "%d image has alternative text that looks like a file name or a placeholder.",
+			"other": "%d images have alternative text that looks like a file name or a placeholder."
+		},
+		"why": "Screen readers read the alternative text aloud. Text like \"IMG_2041.jpg\" or \"image\" tells blind users nothing about what the image shows.",
+		"fix": "Replace it with a short description of what the image shows or does, such as \"Our team at the summer picnic\". If the image only decorates, use empty alternative text.",
+		"fix_wordpress": "Select the Image block and change Alternative text in the block settings. Fix it in the Media Library too, so it’s right the next time the image is used."
+	}
+}

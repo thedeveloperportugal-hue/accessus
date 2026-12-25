@@ -1,0 +1,22 @@
+{
+	"id": "focus_not_obscured",
+	"axe": [ "accessus-focus-not-obscured" ],
+	"wcag": [ "2.4.11" ],
+	"en301549": [ "9.2.4.11" ],
+	"level": "AA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "mobility", "low-vision", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Sticky bar may hide the focused element",
+		"summary": {
+			"one": "%d sticky or fixed bar may cover the element keyboard users are on.",
+			"other": "%d sticky or fixed bars may cover the element keyboard users are on."
+		},
+		"why": "When people move through a page with the Tab key, the page scrolls to the focused link or button. A sticky header or footer can cover it, so they can’t see where they are.",
+		"fix": "Reserve the bar’s height with CSS, for example html { scroll-padding-top: 80px; } for an 80px sticky header. The issue details show the bar’s height. Then tab through the page to check.",
+		"fix_wordpress": "Add the CSS in Appearance > Editor > Styles > Additional CSS, or in Customize > Additional CSS for classic themes. Or ask the theme developer to add it."
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "img_linked_alt_empty",
+	"axe": [ "accessus-img-linked-alt-empty" ],
+	"wcag": [ "1.1.1", "2.4.4" ],
+	"en301549": [ "9.1.1.1", "9.2.4.4" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Linked image with empty alternative text",
+		"summary": {
+			"one": "%d link contains only an image with empty alternative text.",
+			"other": "%d links contain only an image with empty alternative text."
+		},
+		"why": "When a link is just an image, the image’s alternative text is the link’s name. If it’s empty, screen readers announce a link with no name, or read out its web address.",
+		"fix": "Add alternative text that says where the link goes, such as \"Home\" for a logo that links to the home page.",
+		"fix_wordpress": "Select the linked Image block and fill in Alternative text in the block settings. For the site logo, set its alternative text in the Media Library."
+	}
+}

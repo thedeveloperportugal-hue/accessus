@@ -1,0 +1,22 @@
+{
+	"id": "missing_transcript",
+	"axe": [ "accessus-missing-transcript" ],
+	"wcag": [ "1.2.1" ],
+	"en301549": [ "9.1.2.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "deaf", "hard-of-hearing", "deafblind", "blind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Audio or video without a transcript",
+		"summary": {
+			"one": "%d audio or video player has no transcript nearby.",
+			"other": "%d audio or video players have no transcript nearby."
+		},
+		"why": "Deaf and hard-of-hearing people can’t hear audio, and blind people can’t see video. A text transcript gives everyone the content, including people who can’t play sound.",
+		"fix": "Add a transcript next to the media, or link to it with a clear link such as \"Read the transcript\".",
+		"fix_wordpress": "Add the transcript in a Paragraph or Details block below the Audio or Video block, or link to a page that has it."
+	}
+}

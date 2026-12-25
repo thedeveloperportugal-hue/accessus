@@ -1,0 +1,22 @@
+{
+	"id": "video_present",
+	"axe": [ "accessus-video-present" ],
+	"wcag": [ "1.2.2", "1.2.3", "1.2.5" ],
+	"en301549": [ "9.1.2.2", "9.1.2.3", "9.1.2.5" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "deaf", "hard-of-hearing", "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Video to check for captions and description",
+		"summary": {
+			"one": "%d video needs its captions and audio description checked.",
+			"other": "%d videos need their captions and audio description checked."
+		},
+		"why": "Deaf and hard-of-hearing people need captions to follow speech. Blind people need important visual information described. Automatic captions often have mistakes.",
+		"fix": "Check that the video has accurate captions. If it shows important information only on screen, add audio description or a text alternative.",
+		"fix_wordpress": "For uploaded videos, add a captions file (WebVTT) under Text tracks in the Video block. For YouTube or Vimeo videos, edit the captions on that service."
+	}
+}

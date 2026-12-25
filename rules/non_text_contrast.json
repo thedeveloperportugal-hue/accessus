@@ -1,0 +1,22 @@
+{
+	"id": "non_text_contrast",
+	"axe": [ "accessus-non-text-contrast" ],
+	"wcag": [ "1.4.11" ],
+	"en301549": [ "9.1.4.11" ],
+	"level": "AA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "low-vision", "colorblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Form field or icon with low contrast",
+		"summary": {
+			"one": "%d form field or icon doesn’t stand out enough from its background.",
+			"other": "%d form fields or icons don’t stand out enough from their background."
+		},
+		"why": "People need to see where to click and where to type. Field borders and icons that blend into the background are hard to find for people with low vision.",
+		"fix": "Give field borders and icons a contrast ratio of at least 3:1 with what’s around them, for example with a darker border. The issue details show the colors and the ratio.",
+		"fix_wordpress": "Field and button styles come from the theme or a form plugin. Adjust them in Appearance > Editor > Styles or in the plugin’s style settings, or ask the developer."
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "empty_table_header",
+	"axe": [ "accessus-empty-table-header" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Empty table header",
+		"summary": {
+			"one": "%d table header cell is empty.",
+			"other": "%d table header cells are empty."
+		},
+		"why": "Screen readers read a table’s header cells to explain each data cell. An empty header leaves its column or row without a name.",
+		"fix": "Add a short header that describes the column or row. If the cell isn’t a header, make it a normal data cell (td instead of th).",
+		"fix_wordpress": "In a Table block, type text in each header cell. Tables made by plugins need fixing in the plugin’s settings or by its developer."
+	}
+}

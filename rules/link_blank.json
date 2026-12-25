@@ -1,0 +1,22 @@
+{
+	"id": "link_blank",
+	"axe": [ "accessus-link-blank" ],
+	"wcag": [ "3.2.5" ],
+	"en301549": [],
+	"level": "AAA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "low-vision", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link opens a new tab without warning",
+		"summary": {
+			"one": "%d link opens in a new tab or window without saying so.",
+			"other": "%d links open in a new tab or window without saying so."
+		},
+		"why": "A new tab can confuse people, especially those using screen readers or magnifiers. The Back button stops working, and they may not notice what happened.",
+		"fix": "Open links in the same tab when you can. If a new tab is needed, say so in the link, for example \"Annual report (opens in a new tab)\".",
+		"fix_wordpress": "Select the link and turn off \"Open in new tab\" in the link settings. Or add \"(opens in a new tab)\" to the link text."
+	}
+}

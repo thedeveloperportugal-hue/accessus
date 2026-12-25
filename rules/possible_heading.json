@@ -1,0 +1,22 @@
+{
+	"id": "possible_heading",
+	"axe": [ "accessus-possible-heading" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Text that looks like a heading",
+		"summary": {
+			"one": "%d short bold or large paragraph looks like a heading but isn’t one.",
+			"other": "%d short bold or large paragraphs look like headings but aren’t."
+		},
+		"why": "Screen reader users find sections by jumping between real headings. Text that only looks like a heading is skipped, so its section is hard to find.",
+		"fix": "If the text names a section, make it a heading at the right level. If it doesn’t, you can ignore this.",
+		"fix_wordpress": "Select the Paragraph block and use the block toolbar to turn it into a Heading block. Then choose its level."
+	}
+}

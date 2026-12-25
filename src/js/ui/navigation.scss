@@ -1,0 +1,858 @@
+/**
+ * The plugin's navigation (Admin\Navigation): the floating top bar after
+ * theDeveloper.pt's (frosted white, rounded, quiet grey links, the current
+ * one bold and black), the folded notices under it, a screen's section tabs,
+ * and the Help screens (Report a problem, Sent reports, About).
+ *
+ * - **Contrast.** The bar is see-through, so its white is strong enough
+ *   (85%) that grey text on it stays above 4.5:1 whatever scrolls under it.
+ * - **Keyboard.** Every link and button has a visible focus ring; the
+ *   current section and tab are marked with aria-current, and shown by
+ *   weight and a line, not by color alone.
+ */
+
+@use "tokens" as *;
+
+body.accessus-ui {
+
+	// ---- The top bar --------------------------------------------------------
+
+	// The bar is #wpcontent's first child: keep its top margin inside, so it
+	// doesn't push the whole page (and the toolbar, on phones) down.
+	#wpcontent {
+		display: flow-root;
+	}
+
+	.accessus-bar {
+		position: sticky;
+		z-index: 30;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+		display: flex;
+		align-items: center;
+		gap: 12px 20px;
+		box-sizing: border-box;
+		min-block-size: 64px;
+		margin: 16px clamp(16px, 2.5vw, 40px) 0 clamp(12px, 2vw, 32px);
+		padding: 8px;
+		border: 1px solid var(--ax-bar-line);
+		border-radius: 999px;
+		// iOS-style glass: a tint thin enough to see the page through, but
+		// enough (76% dark, 66% light, with the softer ink) that the links
+		// stay above 4.5:1 whatever scrolls under; a sheen from above, a lit
+		// rim (::before) and a soft shadow lift it off the page.
+		background: var(--ax-bar-sheen), var(--ax-bar-tint);
+		box-shadow: var(--ax-bar-shadow);
+		-webkit-backdrop-filter: blur(24px) saturate(1.8);
+		backdrop-filter: blur(24px) saturate(1.8);
+		color: var(--ax-ink);
+
+		--ax-bar-tint: rgba(19, 19, 22, 0.76);
+		--ax-bar-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015) 50%, rgba(255, 255, 255, 0.03));
+		--ax-bar-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 28%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.2));
+		--ax-bar-line: rgba(255, 255, 255, 0.05);
+		--ax-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.3), 0 20px 44px -20px rgba(0, 0, 0, 0.75);
+		--ax-bar-bubble: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+		--ax-bar-bubble-line: rgba(255, 255, 255, 0.12);
+		--ax-bar-bubble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -8px rgba(0, 0, 0, 0.7);
+
+		// The lit rim: a gradient border, brighter at the top left.
+		&::before {
+			position: absolute;
+			z-index: -1;
+			inset: -1px;
+			box-sizing: border-box;
+			padding: 1px;
+			border-radius: inherit;
+			background: var(--ax-bar-rim);
+			content: "";
+			pointer-events: none;
+			-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+			-webkit-mask-composite: xor;
+			mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+		}
+		font-family: var(--ax-font);
+		font-size: 14px;
+		line-height: 1.3;
+
+		a,
+		button {
+			border-radius: var(--ax-pill);
+
+			&:focus {
+				box-shadow: none;
+				outline: none;
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--ax-ink);
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	.accessus-logo {
+		display: block;
+		flex: none;
+	}
+
+	.accessus-bar__menu {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: 8px 16px;
+		min-inline-size: 0;
+	}
+
+	.accessus-bar__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+	}
+
+	.accessus-bar__links a,
+	.accessus-bar__help {
+		position: relative;
+		display: inline-block;
+		padding: 10px clamp(10px, 1vw, 16px);
+		border: 1px solid transparent;
+		color: var(--ax-ink-soft);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+
+		&:hover {
+			background: var(--ax-hover);
+			color: var(--ax-ink);
+		}
+
+		// The current section: a glass lens over the bar, bold, with the red
+		// glowing under it.
+		&[aria-current="page"] {
+			border-color: var(--ax-bar-bubble-line);
+			background: var(--ax-bar-bubble);
+			color: var(--ax-ink);
+			font-weight: 600;
+			box-shadow: var(--ax-bar-bubble-shadow);
+
+			&::after {
+				position: absolute;
+				inset-inline: 28%;
+				inset-block-end: -1px;
+				block-size: 2px;
+				border-radius: 2px;
+				background: var(--ax-sev-1);
+				box-shadow: var(--ax-accent-glow);
+				content: "";
+			}
+		}
+	}
+
+	.accessus-bar__help {
+		margin-inline-start: auto;
+	}
+
+	.accessus-bar__toggle,
+	.accessus-bar__notices,
+	.accessus-theme__button {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-block-size: 44px;
+		padding: 0 14px;
+		border: 1px solid var(--ax-bar-bubble-line);
+		background: var(--ax-bar-bubble);
+		color: var(--ax-ink);
+		font: inherit;
+		font-weight: 600;
+		box-shadow: var(--ax-bar-bubble-shadow);
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--ax-control);
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	// The theme switch: a round button, the moon or the sun.
+	.accessus-theme {
+		display: flex;
+		flex: none;
+		margin: 0;
+	}
+
+	.accessus-theme__button {
+		inline-size: 44px;
+		padding: 0;
+	}
+
+	.accessus-theme__icon--light {
+		display: none;
+	}
+
+	&.accessus-theme-light {
+
+		.accessus-theme__icon--dark {
+			display: none;
+		}
+
+		.accessus-theme__icon--light {
+			display: block;
+		}
+
+		.accessus-bar {
+			--ax-bar-tint: rgba(255, 255, 255, 0.66);
+			--ax-bar-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.3));
+			--ax-bar-rim: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.5) 28%, rgba(255, 255, 255, 0.15) 62%, rgba(255, 255, 255, 0.85));
+			--ax-bar-line: rgba(17, 17, 19, 0.07);
+			--ax-bar-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(17, 17, 19, 0.04), 0 18px 40px -22px rgba(17, 17, 19, 0.32);
+			--ax-bar-bubble: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.82));
+			--ax-bar-bubble-line: rgba(17, 17, 19, 0.07);
+			--ax-bar-bubble-shadow: inset 0 1px 0 #fff, 0 4px 14px -4px rgba(17, 17, 19, 0.2);
+		}
+
+		.accessus-bar a:focus-visible,
+		.accessus-bar button:focus-visible {
+			outline-color: var(--ax-ink);
+		}
+	}
+
+	// Mid-size screens: the Notices button shows just the bell and the count
+	// (its name stays for screen readers), so the sections keep one line.
+	@media (max-width: 1279px) {
+
+		.accessus-bar,
+		.accessus-bar__menu {
+			column-gap: 16px;
+		}
+
+		.accessus-bar__links {
+			column-gap: 14px;
+		}
+
+		.accessus-bar__notices {
+			padding: 0 10px;
+		}
+
+		.accessus-bar__notices-label {
+			position: absolute;
+			overflow: hidden;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			block-size: 1px;
+			white-space: nowrap;
+		}
+	}
+
+	// The Menu button is for narrow screens only.
+	@media (min-width: 783px) {
+
+		.accessus-bar__toggle {
+			display: none;
+		}
+	}
+
+	.accessus-bar__notices {
+		border-radius: var(--ax-pill);
+
+		svg {
+			color: var(--ax-muted);
+		}
+
+		&[aria-expanded="true"] {
+			border-color: var(--ax-ink);
+		}
+	}
+
+	.accessus-bar__count {
+		min-inline-size: 22px;
+		padding: 2px 7px;
+		border-radius: var(--ax-pill);
+		background: var(--ax-invert);
+		color: var(--ax-on-invert);
+		font-size: 12px;
+		font-weight: 700;
+		line-height: 18px;
+		text-align: center;
+	}
+
+	// White on the red, 5.7:1.
+	.accessus-bar__notices.has-error .accessus-bar__count {
+		background: var(--ax-accent);
+		color: #fff;
+		box-shadow: var(--ax-accent-glow);
+	}
+
+	.accessus-bar__toggle-icon,
+	.accessus-bar__toggle-icon::before,
+	.accessus-bar__toggle-icon::after {
+		display: block;
+		inline-size: 16px;
+		block-size: 2px;
+		border-radius: 2px;
+		background: currentcolor;
+	}
+
+	.accessus-bar__toggle-icon {
+		position: relative;
+
+		&::before,
+		&::after {
+			position: absolute;
+			inset-inline-start: 0;
+			content: "";
+		}
+
+		&::before {
+			inset-block-start: -5px;
+		}
+
+		&::after {
+			inset-block-start: 5px;
+		}
+	}
+
+	// Phones and small tablets: the sections fold behind the Menu button
+	// (src/js/ui/bar.ts); without JavaScript they just wrap.
+	@media (max-width: 782px) {
+
+		// WordPress spaces #wpbody below its toolbar here; the bar comes
+		// before #wpbody, so it takes that space instead.
+		#wpbody {
+			padding-top: 0;
+		}
+
+		.accessus-bar {
+			top: calc(var(--wp-admin--admin-bar--height, 46px) + 8px);
+			flex-wrap: wrap;
+			gap: 8px;
+			margin: calc(var(--wp-admin--admin-bar--height, 46px) + 10px) 10px 0;
+		}
+
+		.accessus-bar {
+			border-radius: 26px;
+		}
+
+		.accessus-bar__toggle {
+			margin-inline-end: auto;
+		}
+
+		.accessus-bar__notices-label {
+			position: absolute;
+			overflow: hidden;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			block-size: 1px;
+			white-space: nowrap;
+		}
+
+		.accessus-bar__menu {
+			flex-basis: 100%;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			order: 3;
+		}
+
+		.accessus-bar.has-js:not(.is-open) .accessus-bar__menu {
+			display: none;
+		}
+
+		.accessus-bar__links {
+			flex-direction: column;
+			gap: 0;
+		}
+
+		.accessus-bar__links {
+			padding-block-start: 6px;
+		}
+
+		.accessus-bar__links a,
+		.accessus-bar__help {
+			display: block;
+			margin: 0;
+			padding: 12px 14px;
+			font-size: 15px;
+		}
+
+		.accessus-bar__links a[aria-current="page"]::after,
+		.accessus-bar__help[aria-current="page"]::after {
+			inset-block: 12px;
+			inset-inline: 0 auto;
+			inline-size: 3px;
+			block-size: auto;
+		}
+	}
+
+	// Under 600px the admin bar scrolls away, so the bar sticks to the top.
+	@media (max-width: 600px) {
+
+		.accessus-bar {
+			top: 8px;
+		}
+	}
+
+	// (Doubled class: above the light theme's tokens.)
+	@media (prefers-reduced-transparency: reduce) {
+
+		.accessus-bar.accessus-bar {
+			--ax-bar-tint: var(--ax-surface);
+			--ax-bar-sheen: linear-gradient(transparent, transparent);
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+		}
+	}
+
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
+		.accessus-bar.accessus-bar {
+			--ax-bar-tint: var(--ax-surface);
+		}
+	}
+
+	// ---- Notices from WordPress and other plugins ---------------------------
+
+	.accessus-notices {
+		margin: 12px clamp(16px, 2.5vw, 40px) 0 clamp(12px, 2vw, 32px);
+		padding: 14px 16px 2px;
+		border: 1px solid var(--ax-line-strong);
+		border-radius: var(--ax-radius);
+		background: var(--ax-surface);
+		color: var(--ax-ink);
+		box-shadow: var(--ax-edge), var(--ax-shadow);
+		font-family: var(--ax-font);
+
+		&[hidden] {
+			display: none;
+		}
+
+		.notice,
+		div.updated,
+		div.error,
+		.update-nag {
+			margin: 0 0 12px;
+		}
+
+		.wp-header-end {
+			display: none;
+		}
+
+		// Other plugins' notices bring their own light box: their text stays
+		// dark on it, whatever the theme.
+		.notice,
+		div.updated,
+		div.error,
+		.update-nag {
+			color: #1d2327;
+			color-scheme: light;
+
+			a {
+				color: #135e96;
+			}
+		}
+	}
+
+	.accessus-notices__intro {
+		margin: 0 0 12px;
+		color: var(--ax-muted);
+		font-size: 13px;
+	}
+
+	@media (max-width: 782px) {
+
+		.accessus-notices {
+			margin: 10px 10px 0;
+		}
+	}
+
+	// ---- A section's tabs, under the screen's title --------------------------
+
+	.wrap > h1.accessus-title--tabs {
+		margin-block-end: 0;
+		padding-block-end: 18px;
+		border-block-end: 0;
+	}
+
+	// The tabs: a glass track with the current tab as a filled pill (shape
+	// and weight say which, not color alone).
+	.accessus-tabs {
+		margin: 0 0 28px;
+
+		ul {
+			display: inline-flex;
+			flex-wrap: wrap;
+			gap: 4px;
+			margin: 0;
+			padding: 5px;
+			border: 1px solid var(--ax-line-strong);
+			border-radius: var(--ax-pill);
+			background: var(--ax-surface);
+			list-style: none;
+			box-shadow: var(--ax-edge);
+		}
+
+		li {
+			margin: 0;
+		}
+
+		a {
+			display: inline-block;
+			padding: 9px 18px;
+			border-radius: var(--ax-pill);
+			color: var(--ax-muted);
+			font-size: 14px;
+			font-weight: 500;
+			text-decoration: none;
+
+			&:hover {
+				background: var(--ax-hover);
+				color: var(--ax-ink);
+			}
+
+			&:focus {
+				box-shadow: none;
+				outline: none;
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--ax-ink);
+				outline-offset: 2px;
+			}
+
+			&[aria-current="page"] {
+				background: var(--ax-invert);
+				color: var(--ax-on-invert);
+				font-weight: 600;
+				box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+			}
+		}
+	}
+
+	// The EAA Center's black title card keeps its look with tabs under it.
+	&.accessus-ui--eaa .wrap > h1.accessus-title--tabs {
+		margin-block-end: 16px;
+		padding-block-end: clamp(24px, 3vw, 40px);
+	}
+
+	// ---- Help: Report a problem ---------------------------------------------
+
+	.accessus-support-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+		align-items: start;
+
+		@media (min-width: 1100px) {
+			grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+		}
+	}
+
+	.accessus-support-aside {
+		display: grid;
+		gap: 20px;
+
+		@media (min-width: 1100px) {
+			position: sticky;
+			top: calc(var(--wp-admin--admin-bar--height, 32px) + 100px);
+		}
+
+		section {
+			padding: 20px 24px;
+		}
+
+		h2 {
+			font-size: 15px;
+		}
+
+		dl {
+			display: grid;
+			grid-template-columns: max-content 1fr;
+			gap: 6px 16px;
+			margin: 12px 0;
+		}
+
+		dt {
+			color: var(--ax-muted);
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			line-height: 1.8;
+			text-transform: uppercase;
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		ul {
+			margin: 8px 0 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		li {
+			position: relative;
+			margin: 0 0 8px;
+			padding-inline-start: 18px;
+
+			&::before {
+				position: absolute;
+				inset-block-start: 0.62em;
+				inset-inline-start: 0;
+				inline-size: 7px;
+				block-size: 7px;
+				border-radius: 50%;
+				background: var(--ax-accent);
+				box-shadow: var(--ax-accent-glow);
+				content: "";
+			}
+		}
+	}
+
+	// Who reads reports: a lit dark panel (the dark tokens, in either theme).
+	.accessus-support-about {
+
+		@include ax-panel;
+
+		dt {
+			color: var(--ax-muted);
+		}
+	}
+
+	// ---- Help: Sent reports -------------------------------------------------
+
+	.accessus-sent-list {
+		display: grid;
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.accessus-sent {
+		padding: 20px 24px;
+
+		details {
+			margin: 12px 0;
+		}
+
+		summary {
+			font-weight: 600;
+			cursor: pointer;
+		}
+
+		textarea {
+			inline-size: 100%;
+			margin-block-start: 10px;
+		}
+	}
+
+	.accessus-sent__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px 16px;
+
+		h2 {
+			margin: 0;
+			font-size: 16px;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.accessus-sent__meta {
+		margin: 6px 0 0;
+		color: var(--ax-muted);
+		font-size: 13px;
+	}
+
+	.accessus-sent__actions form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 12px;
+	}
+
+	.accessus-chip {
+		display: inline-block;
+		padding: 3px 10px;
+		border: 1px solid currentcolor;
+		border-radius: var(--ax-pill);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.accessus-chip--ok {
+		color: var(--ax-success);
+	}
+
+	.accessus-chip--bad {
+		color: var(--ax-danger);
+	}
+
+	.wrap .accessus-danger-link {
+		color: var(--ax-danger);
+		text-decoration: underline;
+
+		&:hover {
+			color: var(--ax-danger);
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	.accessus-empty {
+		padding: 32px 24px;
+		border: 1px dashed var(--ax-control);
+		border-radius: var(--ax-radius);
+		background: var(--ax-surface);
+		color: var(--ax-ink);
+		text-align: center;
+	}
+
+	// ---- Help: About --------------------------------------------------------
+
+	.accessus-about {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+
+		@media (min-width: 960px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.accessus-about__intro {
+
+		@include ax-panel;
+		display: flex;
+		grid-column: 1 / -1;
+		align-items: flex-start;
+		gap: 28px;
+		padding: clamp(24px, 3.4vw, 44px);
+
+		h2 {
+			margin: 0;
+			font-size: clamp(26px, 2.6vw, 36px);
+			letter-spacing: -0.03em;
+		}
+
+		p {
+			max-inline-size: var(--ax-measure);
+			margin: 8px 0 0;
+		}
+
+		// The logo in the text color, on a glass tile.
+		.accessus-about__logo {
+			flex: none;
+			padding: 14px;
+			border: 1px solid var(--ax-line-strong);
+			border-radius: var(--ax-radius-sm);
+			background: rgba(255, 255, 255, 0.04);
+			color: var(--ax-ink);
+			box-shadow: var(--ax-edge);
+		}
+
+		@media (max-width: 600px) {
+			flex-direction: column;
+		}
+	}
+
+	.accessus-about__tagline {
+		color: var(--ax-ink-soft);
+		font-weight: 600;
+	}
+
+	.accessus-about__card {
+		padding: 20px 24px;
+	}
+
+	.accessus-about__steps {
+		margin: 8px 0 0;
+		padding-inline-start: 22px;
+
+		li {
+			margin: 0 0 12px;
+		}
+
+		a {
+			font-weight: 600;
+		}
+
+		span {
+			display: block;
+			color: var(--ax-muted);
+		}
+	}
+
+	.accessus-about__rows {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 8px 20px;
+		margin: 12px 0;
+
+		dt {
+			color: var(--ax-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-weight: 600;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.accessus-about__credits {
+		margin: 8px 0 0;
+		padding-inline-start: 18px;
+		list-style: disc;
+
+		li {
+			margin: 0 0 8px;
+		}
+	}
+
+	@media (forced-colors: active) {
+
+		.accessus-bar,
+		.accessus-notices,
+		.accessus-about__intro,
+		.accessus-support-about {
+			border: 1px solid CanvasText;
+		}
+
+		.accessus-bar::before {
+			display: none;
+		}
+
+		.accessus-logo {
+			color: CanvasText;
+		}
+
+		.accessus-logo__accent {
+			fill: CanvasText;
+		}
+
+		.accessus-about__logo {
+			border: 1px solid CanvasText;
+			background: Canvas;
+		}
+
+		.accessus-bar__links a[aria-current="page"],
+		.accessus-bar__help[aria-current="page"] {
+			text-decoration: underline;
+		}
+	}
+}

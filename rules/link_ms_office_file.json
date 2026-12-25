@@ -1,0 +1,22 @@
+{
+	"id": "link_ms_office_file",
+	"axe": [ "accessus-link-ms-office-file" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "blind", "low-vision", "cognitive", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link to an Office document",
+		"summary": {
+			"one": "%d link goes to a Word, Excel or PowerPoint file.",
+			"other": "%d links go to Word, Excel or PowerPoint files."
+		},
+		"why": "Documents need to be accessible too, and many aren’t. A file that opens in another program can also surprise people, especially on phones.",
+		"fix": "Check that the document is accessible, or publish its content as a web page. Say the file type in the link, such as \"Price list (Excel)\".",
+		"fix_wordpress": "Add the file type to the link text, or to the file name in a File block. The Accessibility Checker built into Office can help fix the file."
+	}
+}

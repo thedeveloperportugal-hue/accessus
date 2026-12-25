@@ -1,0 +1,22 @@
+{
+	"id": "link_non_html_file",
+	"axe": [ "accessus-link-non-html-file" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "manual",
+	"disabilities": [ "blind", "low-vision", "cognitive", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link to a document file",
+		"summary": {
+			"one": "%d link goes to a document such as an RTF, OpenDocument or Pages file.",
+			"other": "%d links go to documents such as RTF, OpenDocument or Pages files."
+		},
+		"why": "People may not have the program needed to open the file, and the file may not be accessible. A file that opens in another program can also surprise people.",
+		"fix": "Check that the file is accessible, or publish its content as a web page. Say the file type in the link.",
+		"fix_wordpress": "Add the file type to the link text, or to the file name in a File block."
+	}
+}

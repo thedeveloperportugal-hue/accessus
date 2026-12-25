@@ -1,0 +1,22 @@
+{
+	"id": "missing_headings",
+	"axe": [ "accessus-missing-headings" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "cognitive", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Long page without subheadings",
+		"summary": {
+			"one": "%d page has a lot of text but no subheadings.",
+			"other": "%d pages have a lot of text but no subheadings."
+		},
+		"why": "Subheadings split long text into sections. Screen reader users jump between headings to find what they need, and everyone scans them. Without subheadings, people must read everything in order.",
+		"fix": "Add subheadings (H2, H3) that describe each section of the text.",
+		"fix_wordpress": "Add Heading blocks between the sections. Use the List View to check the outline."
+	}
+}

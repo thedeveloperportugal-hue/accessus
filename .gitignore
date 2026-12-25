@@ -1,0 +1,17 @@
+/vendor/
+/node_modules/
+/build/
+/artifacts/
+/coverage/
+/test-results/
+/playwright-report/
+.wp-env.override.json
+.phpunit.result.cache
+*.log
+.DS_Store
+/languages/*.pot
+# The statement's POT, and its compiled translations (npm run statement:build).
+/languages/statement/*.pot
+/languages/statement/??_??.json
+/DEBUG_BUILD
+/BETA_CHANNEL.json

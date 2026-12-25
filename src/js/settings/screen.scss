@@ -1,0 +1,58 @@
+/**
+ * Accessus > Settings (src/js/settings/screen.ts). The look is the
+ * shared one (src/js/ui/ui.scss): each section is a card, side by side where
+ * there's room.
+ */
+
+.accessus-settings {
+
+	// The sections, wherever the screen puts them: in a grid of their own.
+	:has(> .accessus-settings-section) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+		gap: 20px;
+		align-items: start;
+
+		> :not(.accessus-settings-section),
+		> .accessus-settings-section:has(table) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.accessus-settings-field {
+		margin-block: 1em;
+
+		label {
+			display: block;
+			font-weight: 600;
+			margin-block-end: 0.25em;
+		}
+
+		input[type="number"],
+		select {
+			max-inline-size: 100%;
+		}
+
+		textarea {
+			inline-size: 100%;
+			max-inline-size: 40em;
+		}
+	}
+
+	.accessus-settings-check label {
+		display: inline;
+		font-weight: 400;
+	}
+
+	.accessus-settings-help {
+		color: var(--ax-muted, #5c5c5c);
+		font-style: normal;
+		margin-block: 4px 0;
+		max-inline-size: 70ch;
+	}
+
+	.accessus-settings-scroll {
+		overflow-x: auto;
+	}
+
+}

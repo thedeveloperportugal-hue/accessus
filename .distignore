@@ -1,0 +1,46 @@
+# Files excluded from the release zip (wp dist-archive / 10up deploy action).
+/.git
+/.github
+/.wordpress-org
+/node_modules
+/tests
+/tools
+/docs
+/artifacts
+/coverage
+.distignore
+.gitkeep
+.editorconfig
+.gitattributes
+.gitignore
+.nvmrc
+.wp-env.json
+.wp-env.multisite.json
+.wp-env.override.json
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+phpstan.neon.dist
+phpunit.xml.dist
+*.map
+# Build sources and dev configuration (the zip ships build/ and src/*.php).
+/src/js
+/rules
+# The statement's translation sources; the zip ships the compiled ones (M3-08).
+/languages/statement/*.po
+/languages/statement/*.pot
+/languages/statement/reviews.json
+/test-results
+/playwright-report
+/DEBUG_BUILD
+/BETA_CHANNEL.json
+phpunit.integration.xml.dist
+.phpunit.result.cache
+playwright.config.ts
+vitest.config.mts
+webpack.config.js
+tsconfig.json
+tsconfig.test.json
+.claude

@@ -1,0 +1,151 @@
+// Editor sidebar (M1-08). Colors come from the admin color scheme and
+// @wordpress/components; badges keep 4.5:1 text contrast in every scheme.
+
+.accessus-scan-panel {
+	> * + * {
+		margin-top: 12px;
+	}
+}
+
+// The live region stays in the accessibility tree while empty, so screen
+// readers announce what is put in it (a hidden region isn't watched). Empty,
+// it takes no space.
+.accessus-live:empty + * {
+	margin-top: 0;
+}
+
+.accessus-heading {
+	font-size: 13px;
+	font-weight: 600;
+	margin: 16px 0 8px;
+	text-transform: uppercase;
+}
+
+.accessus-status__stats {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(3, 1fr);
+	margin: 0;
+
+	dt {
+		font-size: 12px;
+	}
+
+	dd {
+		font-size: 20px;
+		font-weight: 600;
+		margin: 0;
+	}
+}
+
+.accessus-status__detail {
+	display: block;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.accessus-groups,
+.accessus-group__issues,
+.accessus-group__references {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.accessus-group {
+	border-top: 1px solid #ddd;
+}
+
+.accessus-group__heading {
+	font-size: inherit;
+	margin: 0;
+}
+
+.components-button.accessus-group__toggle {
+	align-items: flex-start;
+	height: auto;
+	padding: 8px 0;
+	text-align: start;
+	width: 100%;
+}
+
+.accessus-group__title {
+	display: block;
+	font-weight: 600;
+}
+
+.accessus-group__meta {
+	display: block;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.accessus-group__body {
+	padding: 0 0 12px 24px;
+
+	h5 {
+		font-size: 12px;
+		font-weight: 600;
+		margin: 12px 0 4px;
+	}
+}
+
+.accessus-badge {
+	border: 1px solid currentColor;
+	border-radius: 2px;
+	color: #1e1e1e;
+	display: inline-block;
+	font-size: 11px;
+	line-height: 1.6;
+	padding: 0 6px;
+
+	&.is-severity-1 {
+		background: #f4e3e3;
+		color: #8a2424;
+	}
+
+	&.is-severity-2 {
+		background: #fcf0e3;
+		color: #7a4500;
+	}
+}
+
+.accessus-issue {
+	border-top: 1px solid #f0f0f0;
+	padding: 8px 0;
+
+	code {
+		word-break: break-all;
+	}
+}
+
+.accessus-issue__details {
+	font-size: 12px;
+	margin: 4px 0;
+
+	div {
+		display: flex;
+		gap: 4px;
+	}
+
+	dd {
+		margin: 0;
+	}
+}
+
+.accessus-code {
+	margin: 8px 0 0;
+
+	figcaption {
+		font-size: 12px;
+	}
+
+	pre {
+		background: #f6f7f7;
+		max-height: 200px;
+		overflow: auto;
+		padding: 8px;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+}

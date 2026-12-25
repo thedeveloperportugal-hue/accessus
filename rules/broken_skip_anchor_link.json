@@ -1,0 +1,22 @@
+{
+	"id": "broken_skip_anchor_link",
+	"axe": [ "accessus-broken-skip-anchor-link" ],
+	"wcag": [ "2.4.1" ],
+	"en301549": [ "9.2.4.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "mobility", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Skip link with no target",
+		"summary": {
+			"one": "%d skip link points to a place that isn’t on the page.",
+			"other": "%d skip links point to places that aren’t on the page."
+		},
+		"why": "Skip links let keyboard users jump past the menu to the main content. If the target is missing, the link does nothing, and they must tab through the whole menu on every page.",
+		"fix": "Make the part after # in the link match the ID of the main content, for example href=\"#content\" and <main id=\"content\">.",
+		"fix_wordpress": "Skip links usually come from the theme. Block themes add one for you. In a classic theme, check that the header points to an ID the templates use, or ask the theme developer."
+	}
+}

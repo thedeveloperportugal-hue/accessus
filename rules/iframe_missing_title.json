@@ -1,0 +1,22 @@
+{
+	"id": "iframe_missing_title",
+	"axe": [ "frame-title" ],
+	"wcag": [ "4.1.2" ],
+	"en301549": [ "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Embedded frame without a title",
+		"summary": {
+			"one": "%d embedded frame has no title.",
+			"other": "%d embedded frames have no title."
+		},
+		"why": "Screen readers announce an embedded frame, such as a video or a map, by its title. Without one, people can’t tell what it contains.",
+		"fix": "Add a title attribute that describes the content, such as title=\"Video: How to apply\".",
+		"fix_wordpress": "Embed blocks for YouTube and other services usually add a title. In a Custom HTML block, add title=\"…\" to the <iframe> tag. For frames added by plugins, check their settings or ask the developer."
+	}
+}

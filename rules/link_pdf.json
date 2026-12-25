@@ -1,0 +1,22 @@
+{
+	"id": "link_pdf",
+	"axe": [ "accessus-link-pdf" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "blind", "low-vision", "cognitive", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link to a PDF",
+		"summary": {
+			"one": "%d link goes to a PDF file.",
+			"other": "%d links go to PDF files."
+		},
+		"why": "Many PDFs can’t be read by screen readers or resized on a phone. Opening a PDF also leaves the website, which can surprise people.",
+		"fix": "Check that the PDF is accessible: tagged, with real text and a logical reading order. Or publish its content as a web page. Say \"PDF\" in the link text.",
+		"fix_wordpress": "Add \"(PDF)\" to the link text, or to the file name in a File block."
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "landmark_regions",
+	"axe": [ "region", "landmark-one-main", "landmark-no-duplicate-main" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Content outside page regions",
+		"summary": {
+			"one": "%d piece of content is outside the page’s regions.",
+			"other": "%d pieces of content are outside the page’s regions."
+		},
+		"why": "Pages are split into regions such as header, navigation, main content and footer. Screen reader users jump between them. Content outside every region is easy to miss. Each page also needs one main region.",
+		"fix": "Put all content inside a region: <header>, <nav>, <main>, <aside> or <footer>. Make sure the page has exactly one <main>.",
+		"fix_wordpress": "Block themes set regions in their templates: in Appearance > Editor, select a Group block and choose its HTML element under Advanced. For classic themes, ask the theme developer."
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "img_alt_missing",
+	"axe": [ "accessus-img-alt-missing" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Image without alternative text",
+		"summary": {
+			"one": "%d image has no alternative text.",
+			"other": "%d images have no alternative text."
+		},
+		"why": "Screen readers read alternative text in place of an image. Without it, they may read the file name or nothing, so blind users miss what the image shows.",
+		"fix": "Add an alt attribute that describes what the image shows or does. If the image only decorates, add an empty alt=\"\" so screen readers skip it.",
+		"fix_wordpress": "Select the Image block and fill in Alternative text in the block settings. For featured images and galleries, set it in the Media Library so it’s used everywhere."
+	}
+}

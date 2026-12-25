@@ -1,0 +1,134 @@
+/**
+ * Accessus > Fixes (src/js/fixes/screen.ts). The look is the shared one
+ * (src/js/ui/ui.scss): the fixes are cards in a grid across the whole width.
+ */
+
+.accessus-fixes {
+
+	// The list of fixes (the div that holds the items).
+	div:has(> .accessus-fixes-item) {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+		gap: 16px;
+		align-items: stretch;
+
+		> :not(.accessus-fixes-item) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.accessus-fixes-item {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		h2 {
+			margin-block: 0 4px;
+		}
+
+		p {
+			margin-block: 4px;
+			color: var(--ax-muted);
+		}
+
+		// A fix that's on: its edge lit red, as the switch says.
+		&:has(input[type="checkbox"]:checked) {
+			border-color: rgba(202, 25, 25, 0.55);
+			box-shadow: var(--ax-edge), var(--ax-shadow), 0 0 0 1px rgba(202, 25, 25, 0.35), 0 18px 40px -24px rgba(202, 25, 25, 0.55);
+		}
+
+		// The switch sits at the bottom of the card.
+		> :last-child {
+			margin-block-start: auto;
+			padding-block-start: 8px;
+		}
+	}
+
+	.accessus-fixes-field {
+		margin-block: 1em;
+
+		label {
+			display: block;
+			font-weight: 600;
+			margin-block-end: 0.25em;
+		}
+
+		textarea,
+		input[type="text"] {
+			inline-size: 100%;
+			max-inline-size: 40em;
+		}
+	}
+
+}
+
+// A fix's "Turn on" checkbox, drawn as a switch: a track with a knob that
+// moves across and turns the track red. It stays a checkbox for assistive
+// technology; the label says what it does, the knob's place says its state.
+body.accessus-ui .accessus-fixes .accessus-fixes-item > p > input[type="checkbox"] {
+	position: relative;
+	inline-size: 42px;
+	block-size: 24px;
+	margin: 0 8px 0 0;
+	border: 1px solid var(--ax-control);
+	border-radius: 999px;
+	background: var(--ax-field);
+	vertical-align: middle;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+
+	&::before {
+		position: absolute;
+		inset-block-start: 3px;
+		inset-inline-start: 3px;
+		display: block;
+		float: none;
+		inline-size: 16px;
+		block-size: 16px;
+		margin: 0;
+		border-radius: 50%;
+		background: var(--ax-muted);
+		-webkit-mask: none;
+		mask: none;
+		content: "";
+		content: "" / "";
+	}
+
+	&:checked {
+		border-color: var(--ax-check-fill);
+		background: linear-gradient(180deg, #e02424, #c81c1c);
+		box-shadow: 0 0 14px -2px rgba(255, 52, 52, 0.6);
+
+		&::before {
+			inset-inline-start: 21px;
+			background: #fff;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+
+		&::before {
+			transition: inset-inline-start 0.18s ease;
+		}
+	}
+
+	@media (forced-colors: active) {
+		forced-color-adjust: none;
+		border-color: CanvasText;
+		background: Canvas;
+
+		&::before {
+			background: CanvasText;
+		}
+
+		&:checked {
+			background: Highlight;
+
+			&::before {
+				background: Canvas;
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "text_small",
+	"axe": [ "accessus-text-small" ],
+	"wcag": [ "1.4.4" ],
+	"en301549": [ "9.1.4.4" ],
+	"level": "AA",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Very small text",
+		"summary": {
+			"one": "%d piece of text is 10 pixels or smaller.",
+			"other": "%d pieces of text are 10 pixels or smaller."
+		},
+		"why": "Very small text is hard to read for many people, including older people and people with low vision.",
+		"fix": "Use at least 12px for small print and 16px for body text. Use relative sizes (rem) so people can make text bigger.",
+		"fix_wordpress": "Select the block and pick a larger size under Styles > Typography. If the size comes from the theme, change it in Appearance > Editor > Styles > Typography."
+	}
+}

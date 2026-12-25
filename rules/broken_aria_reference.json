@@ -1,0 +1,22 @@
+{
+	"id": "broken_aria_reference",
+	"axe": [ "accessus-broken-aria-reference" ],
+	"wcag": [ "1.3.1", "4.1.2" ],
+	"en301549": [ "9.1.3.1", "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "ARIA attribute points to a missing element",
+		"summary": {
+			"one": "%d element refers to an ID that isn’t on the page.",
+			"other": "%d elements refer to IDs that aren’t on the page."
+		},
+		"why": "Attributes such as aria-labelledby and aria-describedby name or describe an element by pointing to another element’s ID. If that ID is missing, screen readers announce no name or the wrong one.",
+		"fix": "Make sure each ID in the attribute exists on the page and is unique. Fix typos, or remove the attribute if the element it pointed to was deleted.",
+		"fix_wordpress": "This often happens after copying blocks or HTML between pages, because IDs travel with the HTML. Edit the block as HTML, or ask the theme or plugin developer if the code isn’t yours."
+	}
+}

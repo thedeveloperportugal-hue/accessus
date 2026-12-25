@@ -1,0 +1,22 @@
+{
+	"id": "img_alt_redundant",
+	"axe": [ "accessus-img-alt-redundant" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Alternative text repeats nearby text",
+		"summary": {
+			"one": "%d image has alternative text that repeats text next to it.",
+			"other": "%d images have alternative text that repeats text next to them."
+		},
+		"why": "Screen reader users hear the same words twice: once for the image and again for its caption, title or link text.",
+		"fix": "If the nearby text already describes the image, make the alternative text empty, or describe something the text doesn’t say.",
+		"fix_wordpress": "Compare the Image block’s Alternative text with its caption and its title in the Media Library. Change one so they don’t repeat."
+	}
+}

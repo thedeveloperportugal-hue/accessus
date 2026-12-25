@@ -1,0 +1,1186 @@
+/**
+ * The plugin's look on its own admin screens (body.accessus-ui, added by
+ * Admin\Design), after the user's references (EAA/referances) and the logo's
+ * red (#CA1919): glass panels over soft coloured light, big quiet numbers,
+ * pill controls, charts in shades and hatching, one red that glows where you
+ * are and on what matters most.
+ *
+ * - **Two themes** (Admin\Theme, per person): dark glass, the default
+ *   (body.accessus-theme-dark), and light glass (body.accessus-theme-light).
+ *   Every color is a token (the mixins below); a screen's lead panel
+ *   (.accessus-panel) takes the dark tokens in either theme.
+ * - **Only our screens.** Everything is under body.accessus-ui, so the rest of
+ *   the admin, the editor and the site are untouched.
+ * - **Full width.** Screens use the whole content area; only running text
+ *   keeps a readable line length (WCAG 1.4.8's 80 characters).
+ * - **Contrast.** Text is at least 4.5:1, control borders and focus rings at
+ *   least 3:1 (WCAG 1.4.3, 1.4.11), in both themes. Cards are solid colors
+ *   (the glass is their edge, light and shadow), so text contrast can always
+ *   be measured; only the bar and the lead panels are see-through or lit.
+ * - **The red** marks the current place (bar, tabs), primary actions,
+ *   progress and the most severe issues, never alone: weight, shape, lines
+ *   and labels say it too (WCAG 1.4.1). As text on dark it's a lighter red
+ *   (--ax-accent-ink, 6:1 and more).
+ * - **No web fonts.** The system font comes first, then Inter if it's
+ *   installed: nothing is loaded from elsewhere.
+ * - **Motion** only eases colors and edges, and not at all with reduced
+ *   motion. **Forced colors** keep every border and the focus ring.
+ */
+
+@use "tokens" as *;
+
+// The checkbox's check mark: a straight stroke, as a mask (any color fills it).
+$ax-check: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1920'%3E%3Cpath d='M1743.858 267.012 710.747 1300.124 176.005 765.382 0 941.387l710.747 710.871 1209.24-1209.116z'/%3E%3C/svg%3E");
+
+// A fine grain over the page's light, as frosted glass has (a small SVG noise).
+$ax-grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+body.accessus-ui {
+
+	@include ax-dark;
+	--ax-radius: 20px;
+	--ax-radius-sm: 12px;
+	--ax-pill: 999px;
+	--ax-gap: 16px;
+	--ax-font: -apple-system, blinkmacsystemfont, "Inter", "Segoe UI", roboto, helvetica, arial, sans-serif;
+	--ax-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+	--ax-measure: 80ch;
+	--ax-primary: linear-gradient(180deg, #d92525 0%, #b51414 100%);
+
+	// The page: near black (or soft grey), lit in red from the top left, cool
+	// from the top right and warm from below, under a fine grain.
+	background:
+		radial-gradient(900px 560px at 4% -8%, var(--ax-light-a), transparent 70%),
+		radial-gradient(820px 620px at 104% -4%, var(--ax-light-b), transparent 70%),
+		radial-gradient(760px 520px at 60% 112%, var(--ax-light-c), transparent 72%),
+		var(--ax-page);
+	background-attachment: fixed;
+	color: var(--ax-ink);
+
+	&::after {
+		position: fixed;
+		z-index: 0;
+		inset: 0;
+		background: $ax-grain;
+		opacity: var(--ax-grain-opacity);
+		content: "";
+		pointer-events: none;
+	}
+
+	&.accessus-theme-light {
+
+		@include ax-light;
+	}
+
+	#wpwrap {
+		position: relative;
+		z-index: 1;
+	}
+
+	// ---- WordPress's menu and toolbar, on our screens only -------------------
+	// Near black to match, and the current item a glass pill with the red
+	// glowing at its edge (in place of the admin color). Text keeps
+	// WordPress's light grey (9:1 and more).
+
+	#wpadminbar {
+		background: #0b0b0d;
+		box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+	}
+
+	#adminmenuback,
+	#adminmenuwrap,
+	#adminmenu {
+		background: #0b0b0d;
+	}
+
+	#adminmenuback {
+		box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06);
+	}
+
+	#adminmenu {
+
+		.wp-submenu,
+		.wp-has-current-submenu .wp-submenu,
+		.wp-has-current-submenu.opensub .wp-submenu,
+		a.wp-has-current-submenu:focus + .wp-submenu {
+			background: #131316;
+		}
+
+		li.menu-top:hover,
+		li.opensub > a.menu-top,
+		li > a.menu-top:focus {
+			background: #18181c;
+			color: #fff;
+		}
+
+		li.current a.menu-top,
+		li.wp-has-current-submenu a.wp-has-current-submenu {
+			position: relative;
+			background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.1));
+			color: #fff;
+			box-shadow: inset -3px 0 0 #ff3b3b, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+		}
+
+		li.wp-has-current-submenu a.wp-has-current-submenu::before {
+			position: absolute;
+			inset-block: 6px;
+			inset-inline-end: 0;
+			inline-size: 3px;
+			border-radius: 3px 0 0 3px;
+			box-shadow: 0 0 14px 2px rgba(255, 52, 52, 0.7);
+			content: "";
+		}
+
+		// Core's arrow points at the page; the glow says it instead.
+		li.wp-has-current-submenu a.wp-has-current-submenu::after,
+		li.current a.menu-top::after,
+		.wp-menu-arrow {
+			display: none;
+		}
+
+		li.current div.wp-menu-image::before,
+		li.wp-has-current-submenu div.wp-menu-image::before,
+		li:hover div.wp-menu-image::before {
+			color: #fff;
+		}
+
+		.wp-submenu li.current a,
+		.wp-submenu li.current a:hover,
+		.wp-submenu li.current a:focus {
+			color: #fff;
+			font-weight: 600;
+		}
+
+		.wp-submenu a:hover,
+		.wp-submenu a:focus {
+			color: #ff8a8a;
+			box-shadow: none;
+		}
+	}
+
+	#collapse-button:hover,
+	#collapse-button:focus {
+		color: #ff8a8a;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		background: transparent;
+	}
+
+	// The admin footer, with the plugin's credit (Admin\Design::footer_text).
+	// Core places it beside the menu (folded, or on phones too); only its look
+	// changes here.
+	#wpfooter {
+		padding: 16px clamp(16px, 2.5vw, 40px) 16px clamp(12px, 2vw, 32px);
+		border-block-start: 1px solid var(--ax-line);
+		background: var(--ax-surface);
+		color: var(--ax-muted);
+		font-family: var(--ax-font);
+		font-size: 13px;
+
+		p {
+			font-size: 13px;
+		}
+
+		strong {
+			color: var(--ax-ink);
+		}
+
+		a {
+			color: var(--ax-ink);
+			font-weight: 600;
+			text-decoration: underline;
+			text-underline-offset: 0.18em;
+		}
+
+		a:focus-visible {
+			outline: 2px solid var(--ax-ink);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+
+	.wrap {
+		box-sizing: border-box;
+		margin: 0;
+		max-inline-size: none;
+		padding: 32px clamp(16px, 2.5vw, 40px) 64px clamp(12px, 2vw, 32px);
+		color: var(--ax-ink);
+		font-family: var(--ax-font);
+		font-size: 14px;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		// The screen's title: large and light, as in the references.
+		> h1 {
+			margin: 0 0 28px;
+			padding: 0;
+			border: 0;
+			color: var(--ax-ink);
+			font-family: var(--ax-font);
+			font-size: clamp(30px, 2.8vw, 44px);
+			font-weight: 600;
+			letter-spacing: -0.035em;
+			line-height: 1.08;
+		}
+
+		h2 {
+			margin: 0 0 12px;
+			color: var(--ax-ink);
+			font-family: var(--ax-font);
+			font-size: 17px;
+			font-weight: 600;
+			letter-spacing: -0.015em;
+			line-height: 1.3;
+		}
+
+		h3 {
+			margin: 20px 0 8px;
+			color: var(--ax-ink);
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.35;
+		}
+
+		p,
+		li,
+		td,
+		th,
+		label,
+		legend,
+		summary {
+			font-size: 14px;
+		}
+
+		p,
+		li,
+		dd,
+		dt,
+		td,
+		th,
+		label,
+		legend,
+		strong,
+		caption {
+			color: inherit;
+		}
+
+		p {
+			max-inline-size: var(--ax-measure);
+		}
+
+		.description,
+		p.description {
+			color: var(--ax-muted);
+			font-size: 13px;
+			font-style: normal;
+		}
+
+		a {
+			color: var(--ax-ink);
+			text-decoration: underline;
+			text-decoration-color: var(--ax-line-strong);
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+
+			&:hover {
+				color: var(--ax-ink);
+				text-decoration-color: currentcolor;
+			}
+		}
+
+		code,
+		kbd,
+		pre {
+			border-radius: 8px;
+			background: var(--ax-soft);
+			color: var(--ax-ink-soft);
+			font-family: var(--ax-mono);
+			font-size: 12.5px;
+		}
+
+		code {
+			padding: 0.15em 0.45em;
+		}
+
+		hr {
+			border: 0;
+			border-block-start: 1px solid var(--ax-line);
+		}
+
+		mark {
+			background: var(--ax-mark-bg);
+			color: var(--ax-ink);
+		}
+
+		// One focus ring everywhere: the text color, 2px, outside the control.
+		:focus-visible,
+		.button:focus,
+		input:focus,
+		select:focus,
+		textarea:focus {
+			outline: 2px solid var(--ax-ink);
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+	}
+
+	// Narrow screens: less padding, so tables and fields keep their room.
+	@media (max-width: 600px) {
+
+		.wrap {
+			padding-inline: 12px;
+		}
+
+		.accessus-dash-section,
+		.accessus-eaa-section,
+		.accessus-settings-section,
+		.accessus-scan section,
+		.accessus-fixes-item,
+		.accessus-support > section {
+			padding: 18px !important;
+		}
+
+		.wrap table.widefat {
+
+			thead th,
+			thead td,
+			tbody th,
+			tbody td {
+				padding: 10px 8px;
+			}
+		}
+	}
+
+	// ---- Cards: the plugin's sections and items ------------------------------
+
+	// A card: a solid surface with a lit top edge, a fine border and a deep
+	// soft shadow, as glass on a dark table.
+	.accessus-dash-section,
+	.accessus-eaa-section,
+	.accessus-settings-section,
+	.accessus-scan section,
+	.accessus-fixes-item,
+	.accessus-feedback-filters,
+	.accessus-support > section,
+	.accessus-support-aside section,
+	.accessus-sent,
+	.accessus-about__card,
+	.accessus-pro-section,
+	.accessus-card {
+		margin: 0;
+		padding: 24px 26px;
+		border: 1px solid var(--ax-line);
+		border-radius: var(--ax-radius);
+		background-color: var(--ax-surface);
+		box-shadow: var(--ax-edge), var(--ax-shadow);
+		color: var(--ax-ink);
+	}
+
+	// Buttons: pills. Primary is the red, lit from above; the others glass.
+	.wrap .button,
+	.wrap .button-secondary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		min-block-size: 38px;
+		padding: 0 18px;
+		border: 1px solid var(--ax-line-strong);
+		border-radius: var(--ax-pill);
+		background: var(--ax-surface-2);
+		color: var(--ax-ink);
+		font-family: var(--ax-font);
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		box-shadow: var(--ax-edge);
+		vertical-align: middle;
+
+		&:hover {
+			border-color: var(--ax-control);
+			background: var(--ax-soft);
+			color: var(--ax-ink);
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			border-color: var(--ax-line-strong) !important;
+			background: transparent !important;
+			color: var(--ax-muted) !important;
+			box-shadow: none !important;
+			cursor: default;
+		}
+	}
+
+	// A long label wraps instead of pushing the button off a narrow screen.
+	.wrap .button,
+	.wrap .button-secondary,
+	.wrap .button-primary {
+		block-size: auto;
+		max-inline-size: 100%;
+		padding-block: 8px;
+		text-align: center;
+		white-space: normal;
+	}
+
+	// The display above mustn't show what the screen hides.
+	.wrap [hidden] {
+		display: none !important;
+	}
+
+	// White on #d92525 is 5:1, on #b51414 6.9:1.
+	.wrap .button-primary {
+		border-color: #a51212;
+		background-color: #c81c1c;
+		background-image: var(--ax-primary);
+		color: #fff;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -10px rgba(202, 25, 25, 0.75);
+
+		&:hover,
+		&:focus {
+			border-color: #8f1010;
+			background-color: #b51414;
+			background-image: linear-gradient(180deg, #c81c1c 0%, #a51212 100%);
+			color: #fff;
+		}
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			border-color: var(--ax-line-strong) !important;
+			background: var(--ax-soft) !important;
+			color: var(--ax-muted) !important;
+		}
+	}
+
+	.wrap .button-link {
+		min-block-size: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--ax-ink);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		box-shadow: none;
+
+		&:hover {
+			background: none;
+			color: var(--ax-ink);
+		}
+	}
+
+	.wrap .button-link-delete {
+		color: var(--ax-danger);
+
+		&:hover {
+			color: var(--ax-danger);
+		}
+	}
+
+	// ---- Fields ------------------------------------------------------------
+
+	.wrap {
+
+		input[type="text"],
+		input[type="search"],
+		input[type="url"],
+		input[type="email"],
+		input[type="number"],
+		input[type="date"],
+		input[type="password"],
+		select,
+		textarea {
+			min-block-size: 38px;
+			padding: 0 14px;
+			border: 1px solid var(--ax-control);
+			border-radius: var(--ax-radius-sm);
+			background-color: var(--ax-field);
+			color: var(--ax-ink);
+			font-family: var(--ax-font);
+			font-size: 14px;
+			box-shadow: none;
+
+			&::placeholder {
+				color: var(--ax-muted);
+				opacity: 1;
+			}
+
+			&:hover {
+				border-color: var(--ax-muted);
+			}
+		}
+
+		// One line of text, 38px in all: core's 40px minimum and 38px line
+		// would make them taller than the buttons beside them.
+		input[type="text"],
+		input[type="search"],
+		input[type="url"],
+		input[type="email"],
+		input[type="number"],
+		input[type="date"],
+		input[type="password"],
+		select {
+			block-size: 38px;
+			line-height: 36px;
+		}
+
+		// Core's arrow is a dark picture; ours is drawn in the text color.
+		select {
+			max-inline-size: 100%;
+			padding-inline-end: 34px;
+			-webkit-appearance: none;
+			appearance: none;
+			// The arrow: two strokes, as a gradient pair in the muted color.
+			background:
+				linear-gradient(45deg, transparent 50%, var(--ax-muted) 50%) calc(100% - 18px) 50% / 5px 5px no-repeat,
+				linear-gradient(135deg, var(--ax-muted) 50%, transparent 50%) calc(100% - 13px) 50% / 5px 5px no-repeat,
+				var(--ax-field);
+		}
+
+		[dir="rtl"] & select {
+			background-position: 18px 50%, 13px 50%, 0 0;
+		}
+
+		textarea {
+			padding: 10px 14px;
+			line-height: 1.5;
+		}
+
+		// Never squeezed by a long label beside them.
+		input[type="checkbox"],
+		input[type="radio"] {
+			flex-shrink: 0;
+			border: 1px solid var(--ax-control);
+			background: var(--ax-field);
+			box-shadow: none;
+		}
+
+		input[type="checkbox"] {
+			border-radius: 5px;
+		}
+
+		// Checked: the red, with a plain, straight check mark in white, in
+		// place of core's. The mark is a mask filled with a color, so forced
+		// colors can give it the system's (below). The box is 3.5:1 and more
+		// on the dark surfaces, 5.7:1 on white.
+		input[type="checkbox"]:checked {
+			border-color: var(--ax-check-fill);
+			background: var(--ax-check-fill);
+
+			&::before {
+				content: "";
+				content: "" / "";
+				display: block;
+				float: none;
+				inline-size: 100%;
+				block-size: 100%;
+				margin: 0;
+				background-color: #fff;
+				-webkit-mask: $ax-check center / 64% no-repeat;
+				mask: $ax-check center / 64% no-repeat;
+			}
+		}
+
+		// Checked: the red edge and a red dot (core fills it with the admin
+		// color).
+		input[type="radio"]:checked {
+			border-color: var(--ax-check-fill);
+			background: var(--ax-field);
+
+			&::before {
+				background-color: var(--ax-check-fill);
+			}
+		}
+
+		fieldset {
+			min-inline-size: 0;
+		}
+
+		// Progress: the red, lit, on a faint track.
+		progress {
+			display: block;
+			inline-size: 100%;
+			block-size: 8px;
+			border: 0;
+			border-radius: var(--ax-pill);
+			background: var(--ax-track);
+			color: var(--ax-accent);
+			overflow: hidden;
+			appearance: none;
+
+			&::-webkit-progress-bar {
+				border-radius: var(--ax-pill);
+				background: var(--ax-track);
+			}
+
+			&::-webkit-progress-value {
+				border-radius: var(--ax-pill);
+				background: linear-gradient(90deg, var(--ax-accent), var(--ax-sev-1));
+				box-shadow: var(--ax-accent-glow);
+			}
+
+			&::-moz-progress-bar {
+				border-radius: var(--ax-pill);
+				background: linear-gradient(90deg, var(--ax-accent), var(--ax-sev-1));
+			}
+		}
+
+		details > summary {
+			color: var(--ax-ink);
+			font-weight: 600;
+			cursor: pointer;
+		}
+	}
+
+	// ---- Tables: a rounded frame, quiet rows, no stripes ---------------------
+
+	.wrap table.widefat {
+		border: 1px solid var(--ax-line);
+		border-radius: 16px;
+		border-collapse: separate;
+		border-spacing: 0;
+		background: var(--ax-surface);
+		color: var(--ax-ink);
+		box-shadow: none;
+		overflow: hidden;
+
+		// Inset, so the frame's rounded corner doesn't clip its first letter
+		// (not a screen-reader-only caption: padding would grow its 1px box).
+		caption:not(.screen-reader-text) {
+			padding: 2px 12px 10px;
+			color: var(--ax-ink);
+			font-size: 15px;
+			font-weight: 600;
+			text-align: start;
+		}
+
+		thead th,
+		thead td,
+		tfoot th,
+		tfoot td {
+			padding: 12px 16px;
+			border-block-end: 1px solid var(--ax-line);
+			background: var(--ax-surface-2);
+			color: var(--ax-muted);
+			font-size: 12.5px;
+			font-weight: 600;
+			letter-spacing: 0.01em;
+		}
+
+		thead a,
+		thead button {
+			color: var(--ax-ink-soft);
+		}
+
+		tbody th,
+		tbody td {
+			padding: 13px 16px;
+			border-block-start: 1px solid var(--ax-line);
+			color: var(--ax-ink);
+			vertical-align: top;
+		}
+
+		tbody tr:first-child th,
+		tbody tr:first-child td {
+			border-block-start: 0;
+		}
+
+		&.striped > tbody > :nth-child(odd),
+		&.striped > tbody > :nth-child(even),
+		tbody tr {
+			background: transparent;
+		}
+
+		tbody tr:hover {
+			background: var(--ax-hover);
+		}
+
+		.row-actions {
+			color: var(--ax-muted);
+		}
+	}
+
+	// A section's own table sits on the card: no second frame color.
+	.accessus-dash-section table.widefat,
+	.accessus-settings-section table.widefat {
+		background: transparent;
+	}
+
+	// ---- Notices: a soft rounded box with a colored edge ---------------------
+	// A warning has an amber edge, an error a red one, a success a green one,
+	// so they differ by more than the box's tint: the text says which it is.
+
+	.wrap .notice,
+	.wrap div.updated,
+	.wrap div.error {
+		margin: 0 0 20px;
+		padding: 12px 18px;
+		border: 1px solid var(--ax-line-strong);
+		border-inline-start-width: 4px;
+		border-radius: 14px;
+		background: var(--ax-surface-2);
+		color: var(--ax-ink);
+		box-shadow: none;
+
+		p {
+			margin: 0.25em 0;
+			color: var(--ax-ink);
+		}
+
+		a {
+			color: var(--ax-ink);
+		}
+
+		.notice-dismiss::before {
+			color: var(--ax-muted);
+		}
+	}
+
+	.wrap .notice-info {
+		border-inline-start-color: var(--ax-info);
+		background: var(--ax-info-soft);
+	}
+
+	.wrap .notice-success,
+	.wrap div.updated {
+		border-inline-start-color: var(--ax-success);
+		background: var(--ax-success-soft);
+	}
+
+	.wrap .notice-warning {
+		border-inline-start-color: var(--ax-warning);
+		background: var(--ax-warning-soft);
+	}
+
+	.wrap .notice-error,
+	.wrap div.error {
+		border-color: var(--ax-danger);
+		background: var(--ax-danger-soft);
+	}
+
+	// Where Accessus shows Accessus Pro (Admin\ProMention): a preview of the
+	// Pro feature, blurred, over sample data (ProPreviewSamples), with a glass
+	// card on top that says what it does, Unlock with Pro and Hide.
+	.accessus-pro-preview {
+		display: grid;
+		position: relative;
+		max-inline-size: 1100px;
+		min-block-size: 300px;
+		margin: 20px 0;
+		border: 1px solid var(--ax-line);
+		border-radius: var(--ax-radius);
+		background: var(--ax-surface);
+		color: var(--ax-ink);
+		box-shadow: var(--ax-edge), var(--ax-shadow);
+		overflow: hidden;
+
+		> * {
+			grid-area: 1 / 1;
+		}
+	}
+
+	.accessus-pro-preview-sample {
+		padding: 24px 26px;
+		filter: blur(3px);
+		pointer-events: none;
+		user-select: none;
+
+		table {
+			margin-block-end: 12px;
+		}
+	}
+
+	.accessus-pro-preview-card {
+		position: relative;
+		align-self: center;
+		justify-self: center;
+		max-inline-size: 32rem;
+		margin: 24px;
+		padding: 18px 22px;
+		border: 1px solid var(--ax-line-strong);
+		border-radius: 18px;
+		background: color-mix(in srgb, var(--ax-surface) 90%, transparent);
+		box-shadow: var(--ax-edge), var(--ax-shadow);
+		backdrop-filter: blur(8px);
+
+		p,
+		ul {
+			margin: 0.4em 0;
+		}
+
+		.accessus-pro-mention-title {
+			margin: 4px 0 6px;
+			color: var(--ax-ink);
+			font-size: 18px;
+			font-weight: 600;
+			line-height: 1.3;
+		}
+	}
+
+	// White on the red: 5.6:1, in both themes.
+	.accessus-pro-preview-card .accessus-pro-preview-badge {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 22px;
+		padding: 0 10px;
+		border-radius: var(--ax-pill);
+		background: var(--ax-accent);
+		box-shadow: var(--ax-accent-glow);
+		color: #fff;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.accessus-pro-preview-note {
+		color: var(--ax-muted);
+		font-size: 12px;
+	}
+
+	.accessus-pro-preview-more summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+	.accessus-pro-mention-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 20px;
+		align-items: center;
+		margin-block-start: 12px;
+
+		.button-link {
+			color: var(--ax-ink);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	// The sample pictures' parts.
+	.accessus-pro-sample-rows {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 12px;
+		margin: 0;
+
+		div {
+			padding: 12px 14px;
+			border: 1px solid var(--ax-line);
+			border-radius: 12px;
+		}
+
+		dt {
+			color: var(--ax-muted);
+		}
+
+		dd {
+			margin: 4px 0 0;
+			font-size: 18px;
+			font-weight: 600;
+		}
+	}
+
+	.accessus-pro-sample-toggles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		gap: 10px 20px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			gap: 10px;
+			align-items: center;
+		}
+	}
+
+	.accessus-pro-sample-switch {
+		inline-size: 34px;
+		block-size: 18px;
+		border-radius: 9px;
+		background: var(--ax-accent);
+	}
+
+	.accessus-pro-sample-tabs {
+		display: flex;
+		gap: 8px;
+
+		span {
+			padding: 4px 12px;
+			border: 1px solid var(--ax-line);
+			border-radius: var(--ax-pill);
+
+			&.is-current {
+				background: var(--ax-ink);
+				color: var(--ax-surface);
+			}
+		}
+	}
+
+	.accessus-pro-sample-chart {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		max-block-size: 180px;
+
+		line {
+			stroke: var(--ax-line-strong);
+		}
+
+		polyline {
+			fill: none;
+			stroke: var(--ax-ink);
+			stroke-width: 3;
+		}
+
+		.is-second {
+			stroke: var(--ax-accent);
+			stroke-dasharray: 6 4;
+		}
+	}
+
+	// Small labels: a glass pill, or inverted for what matters most.
+	.accessus-chip {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 24px;
+		padding: 0 11px;
+		border: 1px solid var(--ax-line-strong);
+		border-radius: var(--ax-pill);
+		background: var(--ax-surface-2);
+		color: var(--ax-ink);
+		font-size: 12px;
+		font-weight: 600;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+
+	.accessus-badge {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 22px;
+		padding: 0 10px;
+		border-radius: var(--ax-pill);
+		background: var(--ax-invert);
+		color: var(--ax-on-invert);
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		line-height: 1.3;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	// An item that can be acted on gets a brighter edge on hover.
+	@media (hover: hover) {
+
+		.accessus-fixes-item:hover,
+		.accessus-dash-stat:hover {
+			border-color: var(--ax-line-strong);
+		}
+	}
+
+	// Only edges and colors ease; buttons change at once, so their colors are
+	// never halfway between two states.
+	@media (prefers-reduced-motion: no-preference) {
+
+		.accessus-fixes-item,
+		.accessus-dash-stat,
+		.accessus-dash-section {
+			transition: border-color 0.2s ease;
+		}
+	}
+
+	// The feedback inbox's filters (server-rendered), like the issues filters.
+	.accessus-feedback-filters {
+		padding: 20px;
+	}
+
+	// Cards one under the other (add-ons' sections, the inbox's forms).
+	.accessus-pro-section + .accessus-pro-section,
+	.accessus-feedback-filters + .accessus-feedback-filters {
+		margin-block-start: 20px;
+	}
+
+	.accessus-pro-section > h2:first-child {
+		margin-block-start: 0;
+	}
+
+	// Report a problem (Admin\SupportScreen, server-rendered): the message
+	// beside what's added about the site, on a wide screen.
+	.accessus-support {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+		align-items: start;
+
+		@media (min-width: 1280px) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		> .accessus-support-actions {
+			grid-column: 1 / -1;
+			margin: 0;
+		}
+	}
+
+	.accessus-support-field {
+		margin: 0 0 16px;
+
+		> label {
+			display: block;
+			margin-block-end: 6px;
+			font-weight: 600;
+		}
+
+		input[type="text"],
+		input[type="url"],
+		input[type="email"],
+		select,
+		textarea {
+			inline-size: 100%;
+			max-inline-size: 100%;
+		}
+
+		.description {
+			margin-block: 4px 0;
+		}
+	}
+
+	.accessus-support-required {
+		color: var(--ax-muted);
+		font-weight: 400;
+	}
+
+	.accessus-support-part {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		padding-block: 12px;
+		border-block-start: 1px solid var(--ax-line);
+
+		input[type="checkbox"] {
+			margin-block-start: 2px;
+		}
+
+		label {
+			font-weight: 600;
+		}
+
+		details {
+			margin-block-start: 6px;
+		}
+	}
+
+	.accessus-support-preview,
+	.accessus-support-copy {
+		display: block;
+		inline-size: 100%;
+		max-block-size: 22em;
+		margin: 8px 0 0;
+		padding: 12px;
+		overflow: auto;
+		border: 1px solid var(--ax-line);
+		border-radius: var(--ax-radius-sm);
+		background: var(--ax-field);
+		color: var(--ax-ink-soft);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.accessus-support-copy {
+		font-family: var(--ax-mono);
+		font-size: 12.5px;
+	}
+
+	// ---- Lead panels ----------------------------------------------------------
+
+	// A screen's lead (the dashboard's overview, the Scan section): dark glass
+	// in either theme, lit in red from its top corner and cool from below.
+	// It takes the dark tokens, so everything in it turns light by itself.
+	.accessus-panel {
+
+		@include ax-panel;
+
+		// Notices keep a box of their own color.
+		.notice,
+		div.error {
+			color: var(--ax-ink);
+		}
+	}
+
+	// ---- The mood of each screen --------------------------------------------
+
+	// Scan: an even larger title.
+	&.accessus-ui--scan .wrap > h1 {
+		font-size: clamp(34px, 3.6vw, 56px);
+		letter-spacing: -0.04em;
+	}
+
+	// EAA Center: the title in a lit dark panel.
+	&.accessus-ui--eaa .wrap > h1 {
+
+		@include ax-dark;
+		padding: clamp(28px, 3.4vw, 48px);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		border-radius: var(--ax-radius);
+		background:
+			radial-gradient(60% 140% at 100% 0, rgba(202, 25, 25, 0.34), transparent 60%),
+			radial-gradient(50% 120% at 0 100%, rgba(255, 122, 69, 0.12), transparent 60%),
+			linear-gradient(180deg, #17171b, #0f0f12);
+		background-color: #121215;
+		color: var(--ax-ink);
+		font-size: clamp(30px, 3vw, 46px);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+	}
+
+	@media (forced-colors: active) {
+
+		&::after {
+			display: none;
+		}
+
+		.wrap .button-primary {
+			border: 1px solid ButtonText;
+		}
+
+		&.accessus-ui--eaa .wrap > h1,
+		.accessus-panel {
+			border: 1px solid CanvasText !important;
+		}
+
+		.wrap progress {
+			border: 1px solid CanvasText;
+		}
+
+		.accessus-pro-preview-card {
+			border: 1px solid CanvasText;
+			background: Canvas;
+		}
+
+		.accessus-pro-preview-badge {
+			border: 1px solid CanvasText;
+		}
+
+		// The checked box in the system's text color, with the mark cut out.
+		.wrap input[type="checkbox"]:checked {
+			forced-color-adjust: none;
+			border-color: CanvasText;
+			background: CanvasText;
+
+			&::before {
+				background-color: Canvas;
+			}
+		}
+	}
+}

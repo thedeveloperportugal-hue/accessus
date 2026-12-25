@@ -1,0 +1,22 @@
+{
+	"id": "aria_hidden",
+	"axe": [ "accessus-aria-hidden" ],
+	"wcag": [ "1.3.1" ],
+	"en301549": [ "9.1.3.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Content hidden from screen readers",
+		"summary": {
+			"one": "%d element is hidden from screen readers but may be important.",
+			"other": "%d elements are hidden from screen readers but may be important."
+		},
+		"why": "aria-hidden=\"true\" stops screen readers from announcing content. That is right for decoration, such as an icon next to text. If the hidden content gives information, blind users miss it.",
+		"fix": "Check what the element shows. If it only decorates or repeats nearby text, keep it hidden. If it gives information, remove aria-hidden=\"true\" or give the same information as text that screen readers can reach.",
+		"fix_wordpress": "aria-hidden usually comes from the theme, a plugin or custom HTML. In a Custom HTML block, edit the code. For theme or plugin output, check its settings or ask its developer."
+	}
+}

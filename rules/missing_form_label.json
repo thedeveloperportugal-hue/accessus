@@ -1,0 +1,22 @@
+{
+	"id": "missing_form_label",
+	"axe": [ "accessus-missing-form-label" ],
+	"wcag": [ "1.3.1", "3.3.2", "4.1.2" ],
+	"en301549": [ "9.1.3.1", "9.3.3.2", "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind", "cognitive", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Form field without a label",
+		"summary": {
+			"one": "%d form field has no label.",
+			"other": "%d form fields have no label."
+		},
+		"why": "Screen readers announce a field by its label. Without one, people hear just \"edit text\" and must guess what to type. Placeholder text isn’t a label: it disappears as soon as people start typing.",
+		"fix": "Add a <label> linked to the field with for and id, or put the field inside the label. Keep the label visible.",
+		"fix_wordpress": "In a Search block, turn on the label in the block settings. In form plugins, fill in each field’s label and don’t hide it."
+	}
+}

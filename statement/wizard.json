@@ -1,0 +1,331 @@
+{
+	"$comment": "The scoping wizard: questions, answers, results, reasons and caveats (M3-01, OQ-L3). The decision table is in code (M3-02) and refers to these IDs. Record a review with `node tools/check-legal.mjs --approve wizard:<id> --by \"<name>\"`. See docs/dev/legal-content.md.",
+	"schema": 1,
+	"entries": [
+		{
+			"id": "sector",
+			"kind": "question",
+			"multiple": true,
+			"text": "What can customers do on your website or app?",
+			"help": "Choose all that apply.",
+			"answers": [
+				{
+					"id": "ecommerce",
+					"text": "Buy products or services, or book them"
+				},
+				{
+					"id": "banking",
+					"text": "Use consumer banking: accounts, payments, credit, investments or e-money"
+				},
+				{
+					"id": "transport",
+					"text": "Find or book passenger travel by air, bus, rail or water"
+				},
+				{
+					"id": "ebooks",
+					"text": "Buy or read e-books"
+				},
+				{
+					"id": "communications",
+					"text": "Use phone, messaging or internet services, or get access to TV and video services"
+				},
+				{
+					"id": "other",
+					"text": "None of these"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(2)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "customers",
+			"kind": "question",
+			"multiple": false,
+			"text": "Who are your customers?",
+			"help": "",
+			"answers": [
+				{
+					"id": "consumers",
+					"text": "People buying for themselves"
+				},
+				{
+					"id": "both",
+					"text": "Both people and businesses"
+				},
+				{
+					"id": "businesses",
+					"text": "Only businesses"
+				},
+				{
+					"id": "unsure",
+					"text": "I’m not sure"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(2) and Article 3 (definition of consumer)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "eu",
+			"kind": "question",
+			"multiple": false,
+			"text": "Do you offer your service to customers in the European Union?",
+			"help": "Even if your business is based outside it.",
+			"answers": [
+				{
+					"id": "yes",
+					"text": "Yes"
+				},
+				{
+					"id": "no",
+					"text": "No"
+				},
+				{
+					"id": "unsure",
+					"text": "I’m not sure"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 1 and 2"
+			],
+			"notes": "Check how “offered in the EU” is worded for operators outside the EU (OQ-L3).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "staff",
+			"kind": "question",
+			"multiple": false,
+			"text": "How many people work for your business?",
+			"help": "Count full-time equivalents, as in your annual accounts.",
+			"answers": [
+				{
+					"id": "under_10",
+					"text": "Fewer than 10"
+				},
+				{
+					"id": "10_or_more",
+					"text": "10 or more"
+				},
+				{
+					"id": "unsure",
+					"text": "I’m not sure"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 3(23) (microenterprise), and Commission Recommendation 2003/361/EC"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "finances",
+			"kind": "question",
+			"multiple": false,
+			"text": "Is your annual turnover, or your annual balance sheet total, €2 million or less?",
+			"help": "",
+			"answers": [
+				{
+					"id": "yes",
+					"text": "Yes"
+				},
+				{
+					"id": "no",
+					"text": "No, both are higher"
+				},
+				{
+					"id": "unsure",
+					"text": "I’m not sure"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 3(23)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "products",
+			"kind": "question",
+			"multiple": false,
+			"text": "Do you also make, import or distribute any of these products?",
+			"help": "Computers and their operating systems, phones and smartphones, self-service terminals such as cash machines and ticket machines, e-readers, and equipment for digital TV services or internet access, such as routers.",
+			"answers": [
+				{
+					"id": "yes",
+					"text": "Yes"
+				},
+				{
+					"id": "no",
+					"text": "No"
+				},
+				{
+					"id": "unsure",
+					"text": "I’m not sure"
+				}
+			],
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(1)"
+			],
+			"notes": "Selling these products online is also an e-commerce service; check the wording (OQ-L3).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "likely_applies",
+			"kind": "result",
+			"title": "The EAA likely applies to you",
+			"text": "From your answers, your website is likely covered by the European Accessibility Act. You need to make it accessible and publish information on how it meets the requirements, such as an accessibility statement.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 2, 4 and 13"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "likely_not",
+			"kind": "result",
+			"title": "The EAA likely doesn’t apply to you",
+			"text": "From your answers, your website is likely not covered by the European Accessibility Act. An accessibility statement still helps your customers, and other laws may apply.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 2 and 4(5)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "not_sure",
+			"kind": "result",
+			"title": "Not sure",
+			"text": "From your answers, we can’t tell whether the European Accessibility Act applies to you. Check the answers you weren’t sure of, or ask a lawyer or your national authority.",
+			"source": [],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_sector",
+			"kind": "reason",
+			"text": "Your service is one of those the EAA covers: {sectors}.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(2)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_no_sector",
+			"kind": "reason",
+			"text": "Your service isn’t one of those the EAA covers.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(2)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_businesses",
+			"kind": "reason",
+			"text": "The EAA covers services for consumers. Services only for businesses aren’t covered.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 2(2)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_outside_eu",
+			"kind": "reason",
+			"text": "The EAA covers services offered to customers in the European Union.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 1 and 2"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_micro_services",
+			"kind": "reason",
+			"text": "Micro-enterprises that provide services are exempt: fewer than 10 people, and €2 million or less in turnover or balance sheet total.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Article 4(5)"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_products",
+			"kind": "reason",
+			"text": "You make, import or distribute products the EAA covers, and they must meet its requirements.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 2(1) and 7 to 11"
+			],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_micro_products",
+			"kind": "reason",
+			"text": "The exemption for micro-enterprises covers services, not products. The products you make, import or distribute must still meet the requirements.",
+			"source": [
+				"Directive (EU) 2019/882 (European Accessibility Act), Articles 4(5) and 7 to 11"
+			],
+			"notes": "Check what, if anything, the statement should say about products (OQ-L3).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "reason_unsure",
+			"kind": "reason",
+			"text": "Some of your answers were “I’m not sure”.",
+			"source": [],
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "disclaimer",
+			"kind": "text",
+			"text": "This is a guide to help you decide, not legal advice. The national laws that apply the EAA can differ, and some go further. If you’re not sure, ask a lawyer or your national authority.",
+			"source": [],
+			"notes": "Wording to be agreed with legal (OQ-L3).",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		}
+	]
+}

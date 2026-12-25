@@ -1,0 +1,204 @@
+/**
+ * Accessus > Dashboard (src/js/dashboard/screen.ts). The look is the
+ * shared one (src/js/ui/ui.scss); this lays the sections out across the whole
+ * width: the overview first, in a lit dark panel led by the open issues in
+ * large light figures, then two columns where there's room. Colors are the
+ * theme's tokens. In forced colors everything uses system colors.
+ */
+
+.accessus-dash {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+	gap: 20px;
+	align-items: start;
+
+	// The overview, and any message, across the whole width.
+	> :not(.accessus-dash-section),
+	> .accessus-dash-section:first-of-type {
+		grid-column: 1 / -1;
+	}
+
+	// The overview, in the dark panel: open issues large on the left, the
+	// other figures beside it. Two columns, then one on narrow screens.
+	.accessus-dash-stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+		gap: 12px;
+		margin: 0;
+
+		@media (min-width: 960px) {
+			grid-template-columns: minmax(16rem, 1.4fr) repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.accessus-dash-stat {
+		display: flex;
+		flex-direction: column;
+		padding: 18px 20px;
+		border: 1px solid var(--ax-line);
+		border-radius: 16px;
+		background: var(--ax-surface-2);
+		box-shadow: var(--ax-edge);
+
+		dt {
+			color: var(--ax-muted);
+			font-size: 13px;
+			font-weight: 500;
+		}
+
+		dd {
+			margin: 8px 0 0;
+			color: var(--ax-ink);
+			font-size: 30px;
+			font-weight: 600;
+			letter-spacing: -0.03em;
+			line-height: 1.1;
+			font-variant-numeric: tabular-nums;
+
+			a {
+				color: inherit;
+				text-decoration: none;
+
+				&:hover {
+					text-decoration: underline;
+				}
+			}
+		}
+	}
+
+	// A thin line for a share, inside the figure's dd (which grows, so the
+	// lines of a row line up); the figure says it in words.
+	.accessus-dash-stat dd:has(.accessus-dash-meter) {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+
+	.accessus-dash-stat .accessus-dash-meter {
+		display: block;
+		margin-block-start: auto;
+		padding-block-start: 16px;
+		background: none;
+
+		&::before,
+		span {
+			display: block;
+			block-size: 4px;
+			border-radius: 4px;
+		}
+
+		&::before {
+			background: var(--ax-track);
+			content: "";
+		}
+
+		span {
+			margin-block-start: -4px;
+			min-inline-size: 4px;
+			background: linear-gradient(90deg, var(--ax-accent), var(--ax-sev-1));
+			box-shadow: var(--ax-accent-glow);
+		}
+	}
+
+	.accessus-panel {
+
+		.accessus-dash-stat {
+			border-color: rgba(255, 255, 255, 0.09);
+			background: rgba(255, 255, 255, 0.035);
+			-webkit-backdrop-filter: blur(8px);
+			backdrop-filter: blur(8px);
+
+			dd {
+				font-size: clamp(24px, 2.1vw, 30px);
+				white-space: nowrap;
+			}
+		}
+
+		// The lead figure: large and light, as the references' big numbers.
+		.accessus-dash-stat--lead {
+			border-color: transparent;
+			background: none;
+			box-shadow: none;
+			padding-inline-start: 0;
+			-webkit-backdrop-filter: none;
+			backdrop-filter: none;
+
+			dd {
+				font-size: clamp(56px, 6vw, 92px);
+				font-weight: 500;
+				letter-spacing: -0.055em;
+				line-height: 0.95;
+			}
+		}
+	}
+
+	.accessus-dash-none {
+		margin-block-start: 1em;
+	}
+
+	.accessus-dash-table {
+		inline-size: 100%;
+	}
+
+	.accessus-dash-num {
+		text-align: end;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.accessus-dash-bar-cell {
+		inline-size: 40%;
+		vertical-align: middle;
+	}
+
+	// Severity: critical in the red, lit; high in ember, hatched; medium in
+	// grey; low dotted. The number and the label say it too (WCAG 1.4.1).
+	.accessus-dash-bar {
+		display: block;
+		block-size: 10px;
+		min-inline-size: 3px;
+		border-radius: 999px;
+		background: radial-gradient(circle, var(--ax-sev-4) 1.2px, transparent 1.6px) 0 0 / 5px 5px;
+		box-shadow: inset 0 0 0 1px var(--ax-sev-4);
+	}
+
+	.accessus-dash-bar-1 {
+		background: linear-gradient(90deg, var(--ax-accent), var(--ax-sev-1));
+		box-shadow: var(--ax-accent-glow);
+	}
+
+	.accessus-dash-bar-2 {
+		background: repeating-linear-gradient(135deg, var(--ax-sev-2) 0 2px, transparent 2px 5px);
+		box-shadow: inset 0 0 0 1px var(--ax-sev-2);
+	}
+
+	.accessus-dash-bar-3 {
+		background: var(--ax-sev-3);
+		box-shadow: none;
+	}
+
+	.accessus-dash-scroll {
+		overflow-x: auto;
+	}
+
+	.accessus-dash-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em 1.5em;
+	}
+
+	@media (forced-colors: active) {
+
+		.accessus-dash-bar,
+		.accessus-dash-bar-1,
+		.accessus-dash-bar-2,
+		.accessus-dash-bar-3,
+		.accessus-dash-meter span {
+			background: CanvasText;
+		}
+
+		.accessus-dash-meter::before {
+			background: GrayText;
+		}
+
+	}
+}

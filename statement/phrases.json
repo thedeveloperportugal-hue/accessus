@@ -1,0 +1,221 @@
+{
+	"$comment": "The statement's fixed phrases (M3-08): the wording the plugin adds around the site owner's answers, and how dates and numbers read. The publisher’s own wording, like fields.json; a review is optional, recorded with `node tools/check-legal.mjs --approve phrases:<id> --by \"<name>\"`. Each language's translation is in languages/statement/. See docs/dev/legal-content.md.",
+	"schema": 1,
+	"entries": [
+		{
+			"id": "enforcement_authority_of",
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), enforcement procedure"
+			],
+			"text": "the authority that enforces the European Accessibility Act in %s",
+			"comment": "%s: a member state as it reads in a sentence, e.g. \"Germany\" or \"the Netherlands\". Used when the site owner hasn't named the authority and the plugin doesn't list it.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "fix_by",
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), non-accessible content"
+			],
+			"text": "We plan to fix this by %s.",
+			"comment": "%s: a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "alternative",
+			"source": [
+				"Commission Implementing Decision (EU) 2018/1523, Annex (model accessibility statement), non-accessible content"
+			],
+			"text": "Alternative: %s",
+			"comment": "%s: an accessible alternative the site owner describes.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "found_on_pages",
+			"source": [
+				"Plugin wording: where the scan found a type of issue (M3-04)"
+			],
+			"one": "Found on %s page.",
+			"other": "Found on %s pages.",
+			"comment": "%s: a number of pages.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "wcag_criteria",
+			"source": [
+				"EN 301 549 V3.2.1 (2021-03), clause 9 (web content), which refers to WCAG 2.1"
+			],
+			"text": "WCAG %1$s (level %2$s)",
+			"comment": "1: WCAG success criteria, e.g. \"1.1.1\". 2: their level, e.g. \"A\".",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "en301549_clauses",
+			"source": [
+				"EN 301 549 V3.2.1 (2021-03)"
+			],
+			"text": "EN 301 549 %s",
+			"comment": "%s: clauses of the standard, e.g. \"9.1.1.1\".",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "date_format",
+			"source": [
+				"Plugin wording: how dates read in the statement"
+			],
+			"text": "F j, Y",
+			"comment": "How a date reads, as a PHP date format. Use only d (day, two digits), j (day), m (month, two digits), n (month), F (the month's name, from the month phrases), Y (year), and spaces or punctuation. German: \"j. F Y\".",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_1",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "January",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_2",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "February",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_3",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "March",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_4",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "April",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_5",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "May",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_6",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "June",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_7",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "July",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_8",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "August",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_9",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "September",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_10",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "October",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_11",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "November",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "month_12",
+			"source": [ "Plugin wording: the months' names, in dates" ],
+			"text": "December",
+			"comment": "The month's name as it reads in a date.",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		},
+		{
+			"id": "thousands_separator",
+			"source": [ "Plugin wording: how numbers read" ],
+			"text": ",",
+			"comment": "What separates thousands in a number, e.g. \",\" in English or \".\" in German. It's used in counts such as \"Found on 1,200 pages.\"",
+			"notes": "",
+			"reviewed_by": null,
+			"reviewed_at": null,
+			"reviewed_hash": null
+		}
+	]
+}

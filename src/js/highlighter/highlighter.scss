@@ -1,0 +1,514 @@
+/**
+ * Front-end highlighter (src/js/highlighter/panel.ts). The panel sits on top
+ * of any theme, so it sets its own colors, fonts and box model instead of
+ * inheriting the page's. Its look is the admin screens' (src/js/ui/ui.scss):
+ * black on white, rounded, pill buttons, the system font. Text is 4.5:1 or
+ * more, edges and the focus ring 3:1 or more.
+ */
+
+$ink: #171717;
+$paper: #fff;
+$muted: #5c5c5c;
+$line: #eaeaea;
+$control: #767676;
+$soft: #f5f5f5;
+$radius: 12px;
+$font: -apple-system, blinkmacsystemfont, "Inter", "Segoe UI", roboto, helvetica, arial, sans-serif;
+$mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+
+.accessus-hl {
+	all: initial;
+	position: fixed;
+	z-index: 100000;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	bottom: 0;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	width: min(24rem, 100vw);
+	overflow-y: auto;
+	padding: 1.25rem;
+	background: $paper;
+	color: $ink;
+	font: 15px/1.5 $font;
+	box-shadow: 0 0 0 1px $line, 0 8px 32px rgba(0, 0, 0, 0.12);
+	// Shadows are dropped in forced-colors mode; a transparent border is
+	// drawn in the system color there, so the panel keeps its edge.
+	border: 1px solid transparent;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// Narrow screens: a sheet over the bottom half, so the outlined element
+	// stays visible above it. Docking elsewhere doesn't apply.
+	@media (max-width: 600px) {
+		top: auto;
+		right: 0;
+		left: 0;
+		width: 100%;
+		max-height: 50vh;
+		border-radius: $radius $radius 0 0;
+		box-shadow: 0 -1px 0 $line, 0 -8px 32px rgba(0, 0, 0, 0.12);
+
+		.accessus-hl__docks {
+			display: none;
+		}
+	}
+
+	* {
+		box-sizing: border-box;
+		color: inherit;
+		font: inherit;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	p,
+	h2,
+	h3,
+	h4,
+	pre {
+		margin: 0 0 0.75rem;
+	}
+
+	h2 {
+		flex: 1;
+		font-size: 1.125rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+
+	h3 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+	}
+
+	h4 {
+		font-size: 0.9375rem;
+		font-weight: 700;
+	}
+
+	a {
+		color: $ink;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	:focus-visible {
+		outline: 2px solid $ink;
+		outline-offset: 2px;
+	}
+}
+
+.accessus-hl__bar,
+.accessus-hl__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.accessus-hl__bar {
+	margin-bottom: 1rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid $line;
+}
+
+.accessus-hl .accessus-hl__button {
+	all: revert;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 34px;
+	padding: 0.25rem 1rem;
+	border: 1px solid $ink;
+	border-radius: 999px;
+	background: $paper;
+	color: $ink;
+	font-family: $font;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	cursor: pointer;
+
+	&:hover {
+		background: $soft;
+	}
+
+	&[aria-disabled="true"] {
+		border-color: $control;
+		background: $paper;
+		color: $muted;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $ink;
+		outline-offset: 2px;
+	}
+}
+
+// Docked at the bottom, on any screen: as wide as the window, at most 40% of
+// its height, so the page above keeps most of the room.
+.accessus-hl.accessus-hl--bottom {
+	top: auto;
+	right: 0;
+	left: 0;
+	width: 100%;
+	max-height: min(40vh, 26rem);
+	border-radius: $radius $radius 0 0;
+	box-shadow: 0 -1px 0 $line, 0 -8px 32px rgba(0, 0, 0, 0.12);
+
+	// Lines stay readable on a wide window.
+	.accessus-hl__issue,
+	.accessus-hl__status {
+		max-width: 60rem;
+	}
+}
+
+// Where the panel sits: three buttons, the current one filled.
+.accessus-hl__docks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	width: 100%;
+	order: 3;
+
+	.accessus-hl__button[aria-pressed="true"] {
+		background: $ink;
+		color: $paper;
+	}
+
+	@media (forced-colors: active) {
+
+		.accessus-hl__button[aria-pressed="true"] {
+			background: Highlight;
+			color: HighlightText;
+			forced-color-adjust: none;
+		}
+	}
+}
+
+.accessus-hl__counter,
+.accessus-hl__meta {
+	color: $muted;
+	font-size: 0.875rem;
+}
+
+.accessus-hl__counter {
+	font-weight: 600;
+}
+
+.accessus-hl__notice {
+	padding: 0.625rem 0.875rem;
+	border: 1px solid $ink;
+	border-radius: $radius;
+	background: $paper;
+}
+
+.accessus-hl .accessus-hl__code {
+	overflow-x: auto;
+	padding: 0.75rem;
+	border-radius: 8px;
+	background: $soft;
+	font: 13px/1.5 $mono;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+
+	code {
+		font: inherit;
+	}
+}
+
+.accessus-hl .accessus-hl__note {
+	display: block;
+	width: 100%;
+	margin-top: 0.25rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid $control;
+	border-radius: 8px;
+	background: $paper;
+}
+
+// Under "How to fix": an add-on's fix (`accessus.highlighter.fixes`) or the
+// note on Accessus Pro's. Its text fields, checkboxes and buttons get the
+// panel's look, so an add-on's form fits in.
+.accessus-hl .accessus-hl__fix {
+	margin: 0 0 0.75rem;
+	padding: 0.875rem;
+	border: 1px solid $line;
+	border-radius: $radius;
+	background: $soft;
+
+	&[hidden] {
+		display: none;
+	}
+
+	label {
+		display: block;
+		font-weight: 600;
+	}
+
+	input[type="text"],
+	textarea {
+		all: revert;
+		box-sizing: border-box;
+		display: block;
+		width: 100%;
+		margin: 0.25rem 0 0;
+		padding: 0.5rem 0.75rem;
+		border: 1px solid $control;
+		border-radius: 8px;
+		background: $paper;
+		color: $ink;
+		font: 15px/1.4 $font;
+	}
+
+	input[type="checkbox"] {
+		all: revert;
+		inline-size: 1.125rem;
+		block-size: 1.125rem;
+		margin: 0 0.5rem 0 0;
+		accent-color: $ink;
+		vertical-align: -0.2em;
+	}
+
+	label:has(input[type="checkbox"]) {
+		font-weight: 400;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible {
+		outline: 2px solid $ink;
+		outline-offset: 2px;
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+}
+
+// The filled button, for a fix's main action and Pro's link.
+.accessus-hl .accessus-hl__button--primary {
+	border-color: $ink;
+	background: $ink;
+	color: $paper;
+	text-decoration: none;
+
+	&:hover {
+		background: #000;
+	}
+}
+
+// A button that reads as a link (Hide).
+.accessus-hl .accessus-hl__link {
+	all: revert;
+	padding: 0.25rem;
+	border: 0;
+	background: none;
+	color: $ink;
+	font: 600 14px/1.3 $font;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid $ink;
+		outline-offset: 2px;
+	}
+}
+
+.accessus-hl__pro-badge {
+	display: inline-block;
+	padding: 0.125rem 0.625rem;
+	border-radius: 999px;
+	// White on the plugin's red: 5.6:1.
+	background: #ca1919;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.accessus-hl__pro-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0;
+}
+
+.accessus-hl__report {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid $line;
+}
+
+.accessus-hl__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+// 3px dark outline and a white outer ring: visible on light and dark pages.
+.accessus-hl-outline {
+	position: absolute;
+	z-index: 99999;
+	box-sizing: border-box;
+	border: 3px solid $ink;
+	box-shadow: 0 0 0 3px $paper;
+	pointer-events: none;
+
+	&[hidden] {
+		display: none;
+	}
+
+	@media (forced-colors: active) {
+		border-color: Highlight;
+	}
+}
+
+// While the panel is open, the page makes room for it (panel.ts makeRoom()):
+// padding on the docked side, or at the bottom under the narrow-screen sheet,
+// so nothing focused on the page is hidden under the panel (WCAG 2.4.11).
+// Media queries still see the whole window, so the page keeps its layout.
+@media (min-width: 601px) {
+
+	html:not([dir="rtl"])[data-accessus-hl-room="right"],
+	html[dir="rtl"][data-accessus-hl-room="left"] {
+		padding-inline-end: var(--accessus-hl-width, 0) !important;
+	}
+
+	html:not([dir="rtl"])[data-accessus-hl-room="left"],
+	html[dir="rtl"][data-accessus-hl-room="right"] {
+		padding-inline-start: var(--accessus-hl-width, 0) !important;
+	}
+
+	html[data-accessus-hl-room="bottom"] {
+		padding-bottom: var(--accessus-hl-height, 0) !important;
+		scroll-padding-bottom: var(--accessus-hl-height, 0);
+	}
+}
+
+// The docked side is a real side, in right-to-left languages too: the button
+// that moves the panel says which. So these rules are logical, keyed on the
+// direction, because the right-to-left stylesheet swaps left and right.
+html:not([dir="rtl"]) .accessus-hl--right,
+html[dir="rtl"] .accessus-hl--left {
+	inset-inline-end: 0;
+}
+
+html:not([dir="rtl"]) .accessus-hl--left,
+html[dir="rtl"] .accessus-hl--right {
+	inset-inline-start: 0;
+}
+
+@media (max-width: 600px) {
+	html[data-accessus-hl-room] {
+		padding-right: 0 !important;
+		padding-left: 0 !important;
+		padding-bottom: var(--accessus-hl-height, 0) !important;
+		scroll-padding-bottom: var(--accessus-hl-height, 0);
+	}
+}
+
+// ---- The toolbar item (Frontend\Highlighter::toolbar) ----------------------
+// White on the plugin's red (5.6:1), darker when hovered, focused or open, so
+// it stands out among the toolbar's grey items; the open issues in a white
+// pill, red on white (5.6:1). WordPress hides toolbar labels on phones: the
+// mark and the count stay.
+
+$ab-red: #ca1919;
+$ab-red-dark: #a31414;
+
+#wpadminbar #wp-admin-bar-accessus-highlighter > .ab-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 10px;
+	background: $ab-red;
+	color: #fff;
+	font-weight: 600;
+}
+
+#wpadminbar #wp-admin-bar-accessus-highlighter:hover > .ab-item,
+#wpadminbar #wp-admin-bar-accessus-highlighter > .ab-item:focus,
+#wpadminbar #wp-admin-bar-accessus-highlighter > .ab-item[aria-expanded="true"] {
+	background: $ab-red-dark;
+	color: #fff;
+}
+
+#wpadminbar #wp-admin-bar-accessus-highlighter > .ab-item:focus {
+	outline: 2px solid #fff;
+	outline-offset: -4px;
+}
+
+#wpadminbar .accessus-ab__mark {
+	flex: none;
+	inline-size: 18px;
+	block-size: 18px;
+	fill: currentcolor;
+}
+
+#wpadminbar .accessus-ab__label {
+	color: inherit;
+}
+
+#wpadminbar .accessus-ab__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 20px;
+	block-size: 20px;
+	padding: 0 6px;
+	border-radius: 10px;
+	background: #fff;
+	color: $ab-red;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// None open: a quieter pill.
+	&.is-clear {
+		background: rgba(255, 255, 255, 0.2);
+		color: #fff;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	#wpadminbar #wp-admin-bar-accessus-highlighter {
+		display: block;
+	}
+
+	#wpadminbar #wp-admin-bar-accessus-highlighter > .ab-item {
+		block-size: 46px;
+		padding: 0 12px;
+	}
+
+	#wpadminbar .accessus-ab__mark {
+		inline-size: 26px;
+		block-size: 26px;
+	}
+}
+
+@media (forced-colors: active) {
+
+	#wpadminbar .accessus-ab__count {
+		border: 1px solid currentcolor;
+	}
+}

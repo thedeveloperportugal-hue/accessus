@@ -1,0 +1,22 @@
+{
+	"id": "duplicate_id_aria",
+	"axe": [ "duplicate-id-aria" ],
+	"wcag": [ "4.1.2" ],
+	"en301549": [ "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 2,
+	"confidence": "definite",
+	"disabilities": [ "blind", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Duplicate ID used by a label or ARIA",
+		"summary": {
+			"one": "%d ID is used more than once and a label or ARIA attribute points to it.",
+			"other": "%d IDs are used more than once and labels or ARIA attributes point to them."
+		},
+		"why": "Labels and ARIA attributes find their element by its ID. When two elements share an ID, the browser uses the first one, so a screen reader may announce the wrong name.",
+		"fix": "Give every element its own ID, and update the labels and attributes that point to it.",
+		"fix_wordpress": "Duplicate IDs often come from copying blocks or using the same form twice on a page. Change the HTML anchor (Advanced > HTML anchor) or the block’s HTML so each ID is unique."
+	}
+}

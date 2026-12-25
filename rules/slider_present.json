@@ -1,0 +1,22 @@
+{
+	"id": "slider_present",
+	"axe": [ "accessus-slider-present" ],
+	"wcag": [],
+	"en301549": [],
+	"level": "best-practice",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "blind", "mobility", "cognitive", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Slider or carousel",
+		"summary": {
+			"one": "%d slider or carousel is on the page.",
+			"other": "%d sliders or carousels are on the page."
+		},
+		"why": "Sliders are often hard to use with a keyboard or a screen reader. Slides that move on their own distract people and can be hard to stop.",
+		"fix": "Check that the slider can be paused, works with the keyboard and has labeled controls. Slides shouldn’t move faster than people can read. A still layout is often better.",
+		"fix_wordpress": "Check the slider plugin’s accessibility settings: autoplay off, controls on. Or replace the slider with blocks such as Columns or Gallery."
+	}
+}

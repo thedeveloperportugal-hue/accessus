@@ -1,0 +1,22 @@
+{
+	"id": "target_size",
+	"axe": [ "target-size" ],
+	"wcag": [ "2.5.8" ],
+	"en301549": [ "9.2.5.8" ],
+	"level": "AA",
+	"type": "violation",
+	"severity": 3,
+	"confidence": "likely",
+	"disabilities": [ "mobility", "low-vision" ],
+	"copy": {
+		"status": "draft",
+		"title": "Small click target",
+		"summary": {
+			"one": "%d link or button is small and close to other targets.",
+			"other": "%d links or buttons are small and close to other targets."
+		},
+		"why": "Small targets are hard to hit for people with tremors or limited hand control, and for anyone using a phone. They may tap the wrong thing.",
+		"fix": "Make the target at least 24 by 24 pixels, or leave enough space around it. The issue details show its size and the space needed.",
+		"fix_wordpress": "Make the link or button bigger with more padding or a larger font, in the block’s Styles or the theme’s styles. For icons, pick a larger size in the block settings."
+	}
+}

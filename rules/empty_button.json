@@ -1,0 +1,22 @@
+{
+	"id": "empty_button",
+	"axe": [ "accessus-empty-button" ],
+	"wcag": [ "4.1.2" ],
+	"en301549": [ "9.4.1.2" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "definite",
+	"disabilities": [ "blind", "low-vision", "deafblind", "cognitive" ],
+	"copy": {
+		"status": "draft",
+		"title": "Button without a name",
+		"summary": {
+			"one": "%d button has no text or label.",
+			"other": "%d buttons have no text or label."
+		},
+		"why": "Screen readers announce a button by its text. A button with only an icon, or nothing at all, is announced as just \"button\", so people can’t tell what it does.",
+		"fix": "Add visible text to the button. For a button that shows only an icon, add an aria-label that says what it does, such as aria-label=\"Close menu\".",
+		"fix_wordpress": "In a Buttons block, type the button text. Icon buttons from the theme or a plugin need a label in their code. Ask the developer if you can’t edit it."
+	}
+}

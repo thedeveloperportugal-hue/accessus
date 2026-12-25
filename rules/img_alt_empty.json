@@ -1,0 +1,22 @@
+{
+	"id": "img_alt_empty",
+	"axe": [ "accessus-img-alt-empty" ],
+	"wcag": [ "1.1.1" ],
+	"en301549": [ "9.1.1.1" ],
+	"level": "A",
+	"type": "needs-review",
+	"severity": 2,
+	"confidence": "manual",
+	"disabilities": [ "blind", "low-vision", "deafblind" ],
+	"copy": {
+		"status": "draft",
+		"title": "Image marked as decorative",
+		"summary": {
+			"one": "%d image has empty alternative text, so screen readers skip it.",
+			"other": "%d images have empty alternative text, so screen readers skip them."
+		},
+		"why": "Empty alternative text (alt=\"\") is right for images that only decorate. If the image shows information, such as a chart or a product, blind users miss it.",
+		"fix": "Check the image. If it only decorates, leave it as it is. If it gives information, describe it in the alternative text.",
+		"fix_wordpress": "Select the Image block and fill in Alternative text in the block settings. Leave it empty only for decoration. To fix it everywhere the image is used, edit it in the Media Library too."
+	}
+}

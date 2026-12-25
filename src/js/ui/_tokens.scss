@@ -1,0 +1,127 @@
+/**
+ * The plugin's design tokens (see ui.scss): the dark and light themes, and
+ * the lead panel. Used by every admin stylesheet, Accessus Pro's too
+ * (`@use "<accessus>/src/js/ui/tokens" as *`).
+ */
+
+// Inside the mixins, everything is a CSS variable, so a screen's stylesheet
+// only needs var(--ax-…); the mixins are for setting a theme on an element.
+
+// Dark glass: near-black, cool greys, the red lit up.
+@mixin ax-dark {
+	color-scheme: dark;
+	--ax-page: #09090b;
+	--ax-ink: #f5f5f7;
+	--ax-ink-soft: #d4d4d8;
+	--ax-muted: #a1a1aa;
+	--ax-line: rgba(255, 255, 255, 0.08);
+	--ax-line-strong: rgba(255, 255, 255, 0.16);
+	--ax-control: #7a7a85;
+	--ax-surface: #131316;
+	--ax-surface-2: #1b1b20;
+	--ax-soft: #1f1f25;
+	--ax-field: #0d0d10;
+	--ax-hover: rgba(255, 255, 255, 0.04);
+	--ax-invert: #f5f5f7;
+	--ax-on-invert: #0b0b0d;
+	--ax-edge: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+	--ax-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+	--ax-glass: rgba(19, 19, 22, 0.86);
+	--ax-accent: #ca1919;
+	--ax-accent-ink: #ff6b6b;
+	// A checked box or radio: 3.5:1 and more on every dark surface, white
+	// on it 4.7:1.
+	--ax-check-fill: #e02424;
+	--ax-accent-soft: rgba(202, 25, 25, 0.16);
+	--ax-accent-glow: 0 0 14px rgba(255, 52, 52, 0.65);
+	--ax-ember: #ff7a45;
+	--ax-danger: #ff6b6b;
+	--ax-danger-soft: rgba(202, 25, 25, 0.14);
+	--ax-success: #4ade80;
+	--ax-success-soft: rgba(74, 222, 128, 0.1);
+	--ax-warning: #fbbf24;
+	--ax-warning-soft: rgba(251, 191, 36, 0.1);
+	--ax-info: #93c5fd;
+	--ax-info-soft: rgba(147, 197, 253, 0.1);
+	--ax-sev-1: #ff3b3b;
+	--ax-sev-2: #ff7a45;
+	--ax-sev-3: #a1a1aa;
+	--ax-sev-4: #5d5d66;
+	--ax-track: rgba(255, 255, 255, 0.1);
+	--ax-mark-bg: rgba(251, 191, 36, 0.18);
+	--ax-light-a: rgba(202, 25, 25, 0.24);
+	--ax-light-b: rgba(96, 112, 180, 0.16);
+	--ax-light-c: rgba(255, 122, 69, 0.08);
+	--ax-grain-opacity: 0.05;
+
+	// The tokens WordPress's own controls read, where they show on our screens.
+	--wp-admin-theme-color: #ff6b6b;
+	--wp-components-color-accent: #ff6b6b;
+}
+
+// Light glass: frosted white over soft light, black ink, the logo's red.
+@mixin ax-light {
+	color-scheme: light;
+	--ax-page: #ececf0;
+	--ax-ink: #111113;
+	--ax-ink-soft: #3f3f46;
+	--ax-muted: #50505a;
+	--ax-line: rgba(17, 17, 19, 0.08);
+	--ax-line-strong: rgba(17, 17, 19, 0.16);
+	--ax-control: #767680;
+	--ax-surface: #fff;
+	--ax-surface-2: #f6f6f8;
+	--ax-soft: #f1f1f4;
+	--ax-field: #fff;
+	--ax-hover: rgba(17, 17, 19, 0.03);
+	--ax-invert: #111113;
+	--ax-on-invert: #fff;
+	--ax-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	--ax-shadow: 0 1px 2px rgba(17, 17, 19, 0.04), 0 24px 48px -32px rgba(17, 17, 19, 0.28);
+	--ax-glass: rgba(255, 255, 255, 0.86);
+	--ax-accent: #ca1919;
+	--ax-accent-ink: #ca1919;
+	--ax-check-fill: #ca1919;
+	--ax-accent-soft: rgba(202, 25, 25, 0.08);
+	--ax-accent-glow: 0 0 12px rgba(202, 25, 25, 0.45);
+	--ax-ember: #c2410c;
+	--ax-danger: #b42318;
+	--ax-danger-soft: #fdf0ef;
+	--ax-success: #166534;
+	--ax-success-soft: #effaf2;
+	--ax-warning: #92600a;
+	--ax-warning-soft: #fdf8ec;
+	--ax-info: #1d4ed8;
+	--ax-info-soft: #f0f4fe;
+	--ax-sev-1: #ca1919;
+	--ax-sev-2: #c2410c;
+	--ax-sev-3: #52525b;
+	--ax-sev-4: #a1a1aa;
+	--ax-track: rgba(17, 17, 19, 0.08);
+	--ax-mark-bg: #fcf3d6;
+	--ax-light-a: rgba(202, 25, 25, 0.1);
+	--ax-light-b: rgba(110, 130, 210, 0.16);
+	--ax-light-c: rgba(255, 170, 120, 0.12);
+	--ax-grain-opacity: 0.035;
+	--wp-admin-theme-color: #ca1919;
+	--wp-components-color-accent: #ca1919;
+}
+
+// A lead panel: dark glass in either theme, lit in red from its top corner
+// and cool from below. It takes the dark tokens, so everything in it turns
+// light by itself.
+@mixin ax-panel {
+
+	@include ax-dark;
+	position: relative;
+	border: 1px solid rgba(255, 255, 255, 0.1) !important;
+	border-radius: var(--ax-radius);
+	background:
+		radial-gradient(70% 120% at 100% 0, rgba(202, 25, 25, 0.3), transparent 62%),
+		radial-gradient(60% 100% at 0 100%, rgba(96, 112, 180, 0.16), transparent 65%),
+		linear-gradient(180deg, #17171b, #0f0f12) !important;
+	background-color: #121215 !important;
+	color: var(--ax-ink);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 30px 60px -30px rgba(0, 0, 0, 0.85) !important;
+	overflow: hidden;
+}

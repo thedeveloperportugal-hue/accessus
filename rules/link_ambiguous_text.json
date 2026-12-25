@@ -1,0 +1,22 @@
+{
+	"id": "link_ambiguous_text",
+	"axe": [ "accessus-link-ambiguous-text" ],
+	"wcag": [ "2.4.4" ],
+	"en301549": [ "9.2.4.4" ],
+	"level": "A",
+	"type": "violation",
+	"severity": 1,
+	"confidence": "likely",
+	"disabilities": [ "blind", "low-vision", "deafblind", "cognitive", "mobility" ],
+	"copy": {
+		"status": "draft",
+		"title": "Link text that doesn’t say where it goes",
+		"summary": {
+			"one": "%d link uses text like \"click here\" or \"read more\".",
+			"other": "%d links use text like \"click here\" or \"read more\"."
+		},
+		"why": "Screen reader users often bring up a list of all the links on a page. A list of \"read more\" links doesn’t say where any of them go. Clear link text also helps everyone scan the page.",
+		"fix": "Rewrite the link text to say where it goes, such as \"Read more about our opening hours\".",
+		"fix_wordpress": "Select the link text in the block and rewrite it. For \"Read more\" links in post lists, edit the text in the Read More block or the theme’s settings."
+	}
+}
